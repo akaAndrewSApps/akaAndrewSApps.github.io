@@ -240,7 +240,16 @@ const boardGames = [
   {gameId: 193436,title: `Double Ditto`,image: `https://cf.geekdo-images.com/3zILPPhOXRaX1-NKz7-u9w__original/img/eqByMcMrSpYDwzghc3j1mBddNBo=/0x0/filters:format(jpeg)/pic7282295.jpg`,minPlayers: 4,maxPlayers: 10, recMinPlayers: 6, recMaxPlayers: 8, playingTime: 30,isCompetitive: true,mechanisms: [`Paper-and-Pencil`],yearPublished: 2015,rank: 14912,designers: [`Christine Krogue`],publishers: [`Goliath Games`],artists: []},
   {gameId: 423434,title: `Horrified: World of Monsters`,image: `https://cf.geekdo-images.com/vAXjjR0NGxe6ByES2O3smg__original/img/Ro19pEA3_7tDVcXNO8GZcaGMUEw=/0x0/filters:format(png)/pic8266078.png`,minPlayers: 1,maxPlayers: 5, recMinPlayers: 2, recMaxPlayers: 2, playingTime: 60,isCompetitive: false,mechanisms: [`Action Points`,`Cooperative Game`,`Dice Rolling`,`Pick-up and Deliver`,`Point to Point Movement`,`Solo / Solitaire Game`,`Variable Player Powers`,`Variable Set-up`],yearPublished: 2024,rank: 3677,designers: [`Peter Lee`, `Michael Mulvihill`],publishers: [`Ravensburger AG`],artists: [`George Doutsiopoulos`, `Grim Moon Studios`, `Raph Lomotan`, `Victor Maristane`, `Tom Moore`, `Studio HIVE`]},
   {gameId: 429874,title: `Candy Land: Bluey`,image: `https://cf.geekdo-images.com/9wkKRQvKj4IYn36S1btFsQ__original/img/hue-bYFhfXi-y-Jxtl04GtgsUtE=/0x0/filters:format(jpeg)/pic8457408.jpg`,minPlayers: 2,maxPlayers: 6, recMinPlayers: 0, recMaxPlayers: 0, playingTime: 15,isCompetitive: true,mechanisms: [`Lose a Turn`,`Player Judge`,`Race`,`Roll / Spin and Move`],yearPublished: 2024,rank: -1,designers: [],publishers: [`Hasbro`],artists: []},
-  {gameId: 345972,title: `Cat in the Box: Deluxe Edition`,image: `https://cf.geekdo-images.com/M1gT_9LjNqUzAx3RAqdGRQ__original/img/euRCLPNg4Zpqqtvwdcjvbrna9JQ=/0x0/filters:format(jpeg)/pic6731829.jpg`,minPlayers: 2,maxPlayers: 5, recMinPlayers: 4, recMaxPlayers: 4, playingTime: 40,isCompetitive: true,mechanisms: [`Enclosure`,`Hand Management`,`Predictive Bid`,`Trick-taking`],yearPublished: 2022,rank: 324,designers: [`Muneyuki Yokouchi`],publishers: [`Bézier Games`],artists: [`Osamu Inoue`]}
+  {gameId: 345972,title: `Cat in the Box: Deluxe Edition`,image: `https://cf.geekdo-images.com/M1gT_9LjNqUzAx3RAqdGRQ__original/img/euRCLPNg4Zpqqtvwdcjvbrna9JQ=/0x0/filters:format(jpeg)/pic6731829.jpg`,minPlayers: 2,maxPlayers: 5, recMinPlayers: 4, recMaxPlayers: 4, playingTime: 40,isCompetitive: true,mechanisms: [`Enclosure`,`Hand Management`,`Predictive Bid`,`Trick-taking`],yearPublished: 2022,rank: 324,designers: [`Muneyuki Yokouchi`],publishers: [`Bézier Games`],artists: [`Osamu Inoue`]},
+  {gameId: 295947, title: `Cascadia`, image: `https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__original/img/B374C04Eip7fmQBGJzgiOTp-jyQ=/0x0/filters:format(jpeg)/pic5100691.jpg`, minPlayers: 1, maxPlayers: 4, recMinPlayers: 2, recMaxPlayers: 3, playingTime: 45, isCompetitive: true, mechanisms: [`End Game Bonuses`,`Hexagon Grid`,`Open Drafting`,`Pattern Building`,`Set Collection`,`Solo / Solitaire Game`,`Tile Placement`],yearPublished: 2021, rank: 64, designers: [`Randy Flynn`],publishers: [`Flatout Games`,`Alderac Entertainment Group`],artists: [`Beth Sobel`]},
+  {gameId: 233020, title: `Fireball Island: The Curse of Vul-Kar`, image: `https://cf.geekdo-images.com/D17ce6RKzbyOwGGxMjjyyQ__original/img/Q7YI-QM2zI4mt99OoM3sbM4qjpw=/0x0/filters:format(jpeg)/pic6974629.jpg`, minPlayers: 2, maxPlayers: 4, recMinPlayers: 4, recMaxPlayers: 4, playingTime: 60, isCompetitive: true, mechanisms: [`Action Play`,`Area Movement`,`Dice Rolling`,`Moving Multiple Units`,`Network and Route Building`,`Push Your Luck`,`Set Collection`,`Take That`],yearPublished: 2018, rank: 1806, designers: [`Rob Daviau`,`JR Honeycutt`,`Justin D. Jacobson`,`Chuck Kennedy`,`Bruce Lund`],publishers: [`Restoration Games`],artists: [`Chuck Kennedy`, `Bruce Lund`,`Jason Taylor`]},
+  {gameId: 338834, title: `MicroMacro: Crime City - Full House (English edition)`, image: `https://cf.geekdo-images.com/bNuZIssobDbFYaLbgMofgw__original/img/_UyVrUsVU_AZNO93QmcosKGs0TA=/0x0/filters:format(jpeg)/pic6242068.jpg`, minPlayers: 1, maxPlayers: 4, recMinPlayers: 2, recMaxPlayers: 2, playingTime: 45, isCompetitive: false, mechanisms: [`Cooperative Game`,`Deduction`,`Scenario / Mission / Campaign Game`,`Solo / Solitaire Game`,`Storytelling`,`Team-Based Game`],yearPublished: 2021, rank: 546, designers: [`Johannes Sich`],publishers: [`Edition Spielwiese`,`Pegasus Spiele`,`Hachette Boardgames UK`],artists: [`Daniel Goll`,`Tobias Jochinke`,`Johannes Sich`]},
+  {gameId: 448271, title: `The Lord of the Rings: The Two Towers - Trick-Taking Game`, image: `https://cf.geekdo-images.com/TSwHNId9CUCq-bxAGmNJiQ__imagepage/img/f8pMWIqfhfIzzlAjr0qyRCKVs_A=/fit-in/900x600/filters:no_upscale():strip_icc()/pic9044877.png`, minPlayers: 1, maxPlayers: 4, recMinPlayers: 4, recMaxPlayers: 4, playingTime: 20, isCompetitive: false, mechanisms: [`Communication Limits`,`Cooperative Game`,`Scenario / Mission / Campaign Game`,`Solo / Solitaire Game`,`Trick-taking`],yearPublished: 2026, rank: 725, designers: [`Bryan Bornmueller`],publishers: [`Office Dog`],artists: [`Elaine Ryan`,`Samuel R. Shimota`]},
+  {gameId: 1219, title: `Pok\u00E9mon Labyrinth`, image: `https://cf.geekdo-images.com/4_Hpg7F1-gU_ZiySnCr5mA__original/img/zMI7meMk-ve3HFoxlVOBx86I8zU=/0x0/filters:format(jpeg)/pic6280645.jpg`, minPlayers: 2, maxPlayers: 4, recMinPlayers: 4, recMaxPlayers: 4, playingTime: 20, isCompetitive: true, mechanisms: [`Grid Movement`,`Modular Board`,`Network and Route Building`,`Pattern Building`,`Tile Placement`],yearPublished: 2021, rank: 2150, designers: [`Max J. Kobbert`],publishers: [`Ravensburger AG`],artists: [`N/A`]},
+  {gameId: 421208, title: `Wrath of Fire Mountain`, image: `https://cf.geekdo-images.com/LffPmFlIy5fBiq_k1kK3Cw__original/img/keXefnl9dGAIRctQvWygUHVsVt8=/0x0/filters:format(png)/pic8237082.png`, minPlayers: 2, maxPlayers: 4, recMinPlayers: 3, recMaxPlayers: 3, playingTime: 45, isCompetitive: true, mechanisms: [`Area Majority / Influence`,`Dice Rolling`,`Roll / Spin and Move`,`Tile Placement`],yearPublished: 2024, rank: 4954, designers: [`Eric M. Lang`,`Phil Walker-Harding`],publishers: [`Gamewright`],artists: [`Christopher Lee (III)`]},
+  {gameId: 463297, title: `King of Tokyo: Godzilla`, image: `https://cf.geekdo-images.com/Yo5tR3aWzRRCM7dGrEq6IQ__original/img/uSW70cXoZjh3siOW6ww0geObiuw=/0x0/filters:format(png)/pic9390673.png`, minPlayers: 2, maxPlayers: 6, recMinPlayers: 4, recMaxPlayers: 4, playingTime: 30, isCompetitive: true, mechanisms: [`Dice Rolling`,`Die Icon Resolution`,`King of the Hill`,`Open Drafting`,`Player Elimination`,`Push Your Luck`,`Re-rolling and Locking`],yearPublished: 2026, rank: 3500, designers: [`Richard Garfield`],publishers: [`IELLO`],artists: [`Markus Erdt`,`Régis Torres`]},
+  {gameId: 454103, title: `Magical Athlete`, image: `https://cf.geekdo-images.com/1uW8t9AkuqOF0xjv_sXKgw__original/img/iBRrCDdqyVY1ckqWIjo0xQ_k70A=/0x0/filters:format(png)/pic9106864.png`, minPlayers: 2, maxPlayers: 6, recMinPlayers: 5, recMaxPlayers: 6, playingTime: 30, isCompetitive: true, mechanisms: [`Closed Drafting`,`Dice Rolling`,`Roll / Spin and Move`,`Variable Player Powers`],yearPublished: 2025, rank: 1250, designers: [`Takashi Ishida`,`Richard Garfield`],publishers: [`CMYK`],artists: [`Angela Kirkwood`]}
+
   //{gameId:, title:`Hey, That's My Fish!`,image:``, minPlayers: , maxPlayers: , playingTime: , isCompetitive: , mechanisms: [`Grid Movement`,`Hexagon Grid`,`Map Reduction`,`Modular Board`,`Variable Set-up`],yearPublished: 2003, rank: 1161, designers: [`Günter Cornett`,`Alvydas Jakeliunas`],publishers: [`Bambus Spieleverlag`,`999 Games`,`Angry Lion Games`,`Arclight Games`,`Brain Games`,`cutia.ro`,`Devir`,`Edge Entertainment`,`Fantasy Flight Games`,`Giochi Uniti`,`Gordion Games`,`Granna`,`Heidelberger Spieleverlag`,`KADABRA`,`Kaissa Chess & Games`,`Lautapelit.fi`,`Mayfair Games`,`Next Move Games`,`Phalanx Games B.V.`,`Phalanx Games Deutschland`,`Rebel Sp. z o.o.`,`Swan Panasia Co., Ltd.`,`Ubik`,`Vennerød Forlag AS`,`Zvezda`],artists: [`François Bruel`,`Sylvain Decaux`,`Bernd Natke`,`Chris Quilliams`]}
 ];
 //GameOBJ template
@@ -262,6 +271,8 @@ function displayGames(games) {
   });
 }
 
+const recPlayerCheckbox = document.getElementById("recPlayerFilterBox");
+
 // filterGames() function that takes user selections and returns relevant game objects
 // param games the variable of all game objects
 // param filters the varaible containing user's selected filters
@@ -277,11 +288,20 @@ function filterGames(games, filters) {
     else if (filters.isCompetitive === "false") {
       filters.isCompetitive = false;
     }
-    return (
-      (filters.players === 'all' || game.minPlayers <= filters.players && game.maxPlayers >= filters.players) &&
-      (filters.playtime === 'all' || game.playingTime >= filters.playtime[0] && game.playingTime <= filters.playtime[1]) &&
-      (filters.isCompetitive === 'all' || game.isCompetitive === filters.isCompetitive)
-    );
+    if (recPlayerCheckbox.checked) {
+      return (
+        (filters.players === 'all' || game.recMinPlayers <= filters.players && game.recMaxPlayers >= filters.players) &&
+        (filters.playtime === 'all' || game.playingTime >= filters.playtime[0] && game.playingTime <= filters.playtime[1]) &&
+        (filters.isCompetitive === 'all' || game.isCompetitive === filters.isCompetitive)
+      );
+    }
+    else {
+      return (
+        (filters.players === 'all' || game.minPlayers <= filters.players && game.maxPlayers >= filters.players) &&
+        (filters.playtime === 'all' || game.playingTime >= filters.playtime[0] && game.playingTime <= filters.playtime[1]) &&
+        (filters.isCompetitive === 'all' || game.isCompetitive === filters.isCompetitive)
+      );
+    }
   });
 }
 
@@ -311,11 +331,11 @@ function createGameCard(game) {
   
   const players = document.createElement('p');
   if (game.minPlayers != game.maxPlayers) {
-    if(Object.hasOwn(game, 'recMinPlayers')) {
+    if(game.recMinPlayers != game.recMaxPlayers) {
       players.textContent = `Players: ${game.minPlayers}-${game.maxPlayers} (Recommended: ${game.recMinPlayers}-${game.recMaxPlayers})`;
     }
     else {
-      players.textContent = `Players: ${game.minPlayers}-${game.maxPlayers}`;
+      players.textContent = `Players: ${game.minPlayers}-${game.maxPlayers} (Recommended: ${game.recMinPlayers})`;
     }
   }
   else {
