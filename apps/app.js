@@ -7,7 +7,7 @@ const season3Heroes = ["Agent Venom", "Ares", "Aurora", "Black Bolt", "Black Kni
 //Array of all Spider-geddon Heroes
 const spiderHeroes = ['Anti-Venom', 'Peni Parker', 'Scarlet Spider', 'Silk', 'Spider-Man Noir', 'Spider-Punk', 'Superior Spider-Man', 'Symbiote Spider-Man']
 //Array of all DC Season1 Heroes
-const dcSeason1Heroes = ['Aquaman','Arm-Fall-Off-Boy','The Atom','Atom Smasher','Batgirl','Batgirl (Cassandra Cain)','Batman','Batman (Armor)','Batwoamn','Beast Boy','Bizarro','Black Adam','Black Canary','Black Lightning','Bloodsport','Blue Beetle','Booster Gold','Captain Boomerang','Captain Cold','Catwoman','Constantine','Cyborg','Cyclone','Deadman','Deadshot','Doctor Fate','Etrigan the Demon','Firestorm','The Flash','Gleek','Green Arrow','Guy Gardner','Hal Jordan','Harley Quinn','Hawkgirl','Hawkman','Indigo-1','Jayna','Jessica Cruz','John Stewart','Jonah Hex','Katana','Kilowog','King Shark','Krypto','Kyle Rayner','Lobo','Martian Manhunter','Mera','Nightwing','Peacemaker','Plastic Man','Poison Ivy','Polka Dot Man','Power Girl','The Question','Raven','Red Hood','Red Tornado','Rick Flag','Robin (Damian Wayne)','Robin (Dick Grayson)','Saint Walker','Salakk','S.T.R.I.P.E.','Shazam!','Soiler','Star Sapphire','Starfire','Stargirl','Steel','Superboy','Supergirl', 'Superman','Swamp Thing','Vixen','Wildcat', 'Wonder Woman','Zan','Zatanna'];
+const dcSeason1Heroes = ['Aquaman','Arm-Fall-Off-Boy','The Atom','Atom Smasher','Batgirl','Batgirl (Cassandra Cain)','Batman','Batman (Armor)','Batwoman','Beast Boy','Bizarro','Black Adam','Black Canary','Black Lightning','Bloodsport','Blue Beetle','Booster Gold','Captain Boomerang','Captain Cold','Catwoman','Constantine','Cyborg','Cyclone','Deadman','Deadshot','Doctor Fate','Etrigan the Demon','Firestorm','The Flash','Gleek','Green Arrow','Guy Gardner','Hal Jordan','Harley Quinn','Hawkgirl','Hawkman','Indigo-1','Jayna','Jessica Cruz','John Stewart','Jonah Hex','Katana','Kilowog','King Shark','Krypto','Kyle Rayner','Lobo','Martian Manhunter','Mera','Nightwing','Peacemaker','Plastic Man','Poison Ivy','Polka Dot Man','Power Girl','The Question','Raven','Red Hood','Red Tornado','Rick Flag','Robin (Damian Wayne)','Robin (Dick Grayson)','Saint Walker','Salakk','S.T.R.I.P.E.','Shazam!','Spoiler','Star Sapphire','Starfire','Stargirl','Steel','Superboy','Supergirl', 'Superman','Swamp Thing','Vixen','Wildcat', 'Wonder Woman','Zan','Zatanna'];
 //Array of all Fugitives //FIXME
 const dc1Fugitives = ['Bane','Clayface','Harley Quinn','The Joker','Killer Croc','Man-Bat','Mr. Freeze','The Penguin','Poison Ivy','The Riddler','Scarecrow','Two-Face'];
 //Array of all Batman Hush Heroes
@@ -68,10 +68,10 @@ function combineArrays(...arrays) {
     return [].concat(...arrays);
   }
 //combine all heroes and villains into one respective array
-const combinedHeroes = combineArrays(season1Heroes, season2Heroes, season3Heroes, promoHeroes, spiderHeroes, dcSeason1Heroes);
+const combinedHeroes = combineArrays(season1Heroes, season2Heroes, season3Heroes, promoHeroes, spiderHeroes, dcSeason1Heroes, dc1Fugitives, hushHeroes);
 combinedHeroes.sort(); //sorts array alphabetically
 const allHeroes = ["No Hero"].concat(combinedHeroes);
-const combinedVillains = combineArrays(season1Villains, season2Villains, season3Villains, spiderVillains, dcSeason1Villains, dc1SuicideSquadTagTeams, dc1Antagonists, promoVillains);
+const combinedVillains = combineArrays(season1Villains, season2Villains, season3Villains, spiderVillains, dcSeason1Villains, dc1SuicideSquadTagTeams, dc1Antagonists, promoVillains, hushVillains);
 combinedVillains.sort(); //sorts array alphabetically
 const allVillains = ["None"].concat(combinedVillains);
 
@@ -901,9 +901,12 @@ function getRelevantAchievements1() {
     //get Multiverse Achievements
     let multiAchievements = getMultiAchievements(selectedGameMode, selectedHeroes, selectedDifficulty, selectedVillain, selectedChallenges);
     multiAchievements = removeCompletedAchievements(multiAchievements);
+    //get DC Achievements
+    let dcAchievements = getDCAchievements(selectedHeroes, selectedVillain, selectedChallenges, selectedDifficulty, selectedGameMode);
+    dcAchievements = removeCompletedAchievements(dcAchievements);
     
     //passes the achievements to be displayed
-    displayAchievements(achievements, xAchievements, newAchievements, spiderAchievements, multiAchievements, selectedHeroes);
+    displayAchievements(achievements, xAchievements, newAchievements, spiderAchievements, multiAchievements, selectedHeroes, dcAchievements);
 }
 
 // getSelectedChallenges() function that gets the selected challenges
@@ -959,7 +962,7 @@ function getAdditionalFactors() {
 // param newAchievements the Array of new achievements
 // param spiderAchievements the Array of Spider-geddon achievements
 // param selectedHeroes the Array of selected heroes
-function displayAchievements(achievements, xAchievements, newAchievements, spiderAchievements, multiAchievements, selectedHeroes) {
+function displayAchievements(achievements, xAchievements, newAchievements, spiderAchievements, multiAchievements, selectedHeroes, dcAchievements) {
     //Season 1 Achievements
     //variable for relevant list element
     // IF there are Season 1 achievements
@@ -1122,6 +1125,38 @@ function displayAchievements(achievements, xAchievements, newAchievements, spide
         label.appendChild(text);
         label.appendChild(br);
         availableAchievementsMulti.appendChild(label);
+    }
+    //DC Achievements
+    //variable for relevant list element
+    // IF there are Season 3 achievements
+    if(dcAchievements.length > 0 && document.getElementById('available-achievements-dc-header').classList.contains('collapse')) {
+        document.getElementById('available-achievements-dc-header').classList.toggle('collapse');
+    }
+    else if (dcAchievements.length <= 0 && !document.getElementById('available-achievements-cd-header').classList.contains('collapse')) {
+        document.getElementById('available-achievements-dc-header').classList.toggle('collapse');
+    }
+    const availableAchievementsDC = document.getElementById('available-achievements-dc');
+    //WHILE the list has a non-null node
+    while (availableAchievementsDC.hasChildNodes && availableAchievementsDC.firstChild != null) {
+        //remove all nodes
+        availableAchievementsDC.removeChild(availableAchievementsDC.firstChild);
+    }
+    //FOR each achievment add a checkbox element with label
+    for (let i = 0; i < dcAchievements.length; i++) {
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.id = `dcachievement${i}`;
+        box.name = "achieves"
+        box.value = dcAchievements[i];
+        
+        let text = document.createTextNode(dcAchievements[i]);
+        //Allows a break after each acievement
+        let br = document.createElement('br');
+        label.appendChild(box);
+        label.appendChild(text);
+        label.appendChild(br);
+        availableAchievementsDC.appendChild(label);
     }
 
     //gets any relevant team and displays them
@@ -1641,7 +1676,7 @@ function getNewAchievements(heroes, villain, challenges, difficulty) {
     if (villain == 'Killmonger') {
         availableAchievements.push('Diplomatic Immunity: Defeat Killmonger in a game using 3 Location from the Rise of the Black Panther expansion and 3 Locations from the original Core Set. Special Rule: Killmonger can’t be damaged while he is on a Core Set Location');
     }
-    if (villain == 'Green Goblin' && (diffculty == 'hard' || difficulty == 'heroic')) {
+    if (villain == 'Green Goblin' && (difficulty == 'hard' || difficulty == 'heroic')) {
         availableAchievements.push('Spit Personality: Defeat Green Goblin playing at Hard or Heroic difficulty. Special Rule: Until Green Goblin is Under Pressure, Heroes get to play 4 Hero turns (instead of the usual 3) before he takes a Villain turn');
     }
     if (villain == 'Green Goblin' && (heroes.includes('Beast') || heroes.includes('Beast (First Class)')) && heroes.includes('Phoenix') && heroes.includes('Nova')) {
@@ -1686,7 +1721,7 @@ function getNewAchievements(heroes, villain, challenges, difficulty) {
     if (villain == 'Bullseye' && (difficulty == 'hard' || difficulty == 'heroic')) {
         availableAchievements.push('Master Killer: Defeat Bullseye on Hard or Heroic difficulty Challenge. Special Rule: When a Hero is KO’d, the Hero is eliminated from the game and replaced by a new Hero');
     }
-    if (villain == 'Rhino' && (heroes.includes('Cyborg Spider-Man') || heroes.includes('Iron Spider') || heroes.includes('Spider-Man') || heroes.includes('Symbiote Spider-Man')) && (HULK)) {
+    if (villain == 'Rhino' && (heroes.includes('Cyborg Spider-Man') || heroes.includes('Iron Spider') || heroes.includes('Spider-Man') || heroes.includes('Symbiote Spider-Man')) && (heroes.includes('Hulk') || heroes.includes('Grey Hulk') || heroes.includes('Gladiator Hulk'))) {
         availableAchievements.push('Old Enemies: Defeat Rhino with Spider-Man and Hulk in your team');
     }
     if (villain == 'Baron Zemo' && (heroes.includes('Hawkeye') || heroes.includes('Ronin'))) {
@@ -1701,7 +1736,7 @@ function getNewAchievements(heroes, villain, challenges, difficulty) {
     if (villain == 'Baron Zemo' && (heroes.includes('Captain America') || heroes.includes('Captain America (Classic)')) && heroes.includes('Wasp') && heroes.includes('Namor') && difficulty == 'heroic') {
         availableAchievements.push('Divided…we fall: Defeat Baron Zemo on Heroic difficulty Challenge with any combination of the following Heroes in your team – Captain America, Wasp, Namor. Optional: Add the Traitor Challenge');
     }
-    if (villain == 'Kang' && (heroes.includes('Captain America') || heroes.includes('Captain America (Classic)')) && heroes.includes('Quicksilver') && heroes.includes('Scarlet Witch') && (HAWKEYE)) {
+    if (villain == 'Kang' && (heroes.includes('Captain America') || heroes.includes('Captain America (Classic)')) && heroes.includes('Quicksilver') && heroes.includes('Scarlet Witch') && (heroes.includes('Hawkeye') || heroes.includes('Ronin'))) {
         availableAchievements.push('Once an Avenger: Defeat Kang with Captain America, Quicksilver, Scarlet Witch, and Hawkeye in your team');
     }
     if (villain == 'Kang' && (heroes.includes('Iron Man') || heroes.includes('Iron Man (Civil War)') || heroes.includes('Hulkbuster Iron Man') || heroes.includes('Doctor Strange') || heroes.includes('Mister Fantastic') || heroes.includes('Ant-Man') || heroes.includes('Hulk') || heroes.includes('Grey Hulk') || heroes.includes('Gladiator Hulk')  ||  heroes.includes('Doctor Doom') || heroes.includes('Professor X') || heroes.includes('Magneto') || heroes.includes('Magneto (AoA)'))) {
@@ -1779,13 +1814,13 @@ function getNewAchievements(heroes, villain, challenges, difficulty) {
     if (villain == 'Super-Skrull' && heroes.includes('Namor') && heroes.includes('Iron Fist')) {
         availableAchievements.push('Fire and Stone!: Defeat Super-Skrull with Namor and Iron Fist');
     }
-    if (villain == 'Kingpin' && (heroes.includes('Captain America') || heroes.includes('Captain America (Classic)')) && heroes.includes('Daredevil') && (heroes.includes('Cyborg Spider-Man') || heroes.includes('Iron Spider') || heroes.includes('Spider-Man') || heroes.includes('Symbiote Spider-Man')) && (IRONMAN)) {
+    if (villain == 'Kingpin' && (heroes.includes('Captain America') || heroes.includes('Captain America (Classic)')) && heroes.includes('Daredevil') && (heroes.includes('Cyborg Spider-Man') || heroes.includes('Iron Spider') || heroes.includes('Spider-Man') || heroes.includes('Symbiote Spider-Man')) && (heroes.includes('Iron Man') || heroes.includes('Iron Man (Civil War)') || heroes.includes('Hulkbuster Iron Man'))) {
         availableAchievements.push('Devil’s Reign: Defeat Kingpin with Captain America, Daredevil, Spider-Man, and Iron Man');
     }
     if (villain == 'Hela' && heroes.includes('Mirage') && heroes.includes('Valkyrie')) {
         availableAchievements.push('Sisters in arms: Defeat Hela with Mirage and Valkyrie');
     }
-    if (villain == 'Apocalypse' && (heroes.includes('Magneto') || heroes.includes('Magneto (AoA)')) && heroes.includes('Rogue') && heroes.includes('Phoenix') && (WOLVERINE) && (difficulty == 'hard' || difficulty == 'heroic')) {
+    if (villain == 'Apocalypse' && (heroes.includes('Magneto') || heroes.includes('Magneto (AoA)')) && heroes.includes('Rogue') && heroes.includes('Phoenix') && (heroes.includes('Wolverine') || heroes.includes('Old Man Logan') || heroes.includes('Weapon X') || heroes.includes('Logan')) && (difficulty == 'hard' || difficulty == 'heroic')) {
         availableAchievements.push('Age of Apocalypse: Defeat Apocalypse with Magneto, Rogue, Phoenix, and Wolverine on Hard or Heroic difficulty Challenge');
     }
     if (villain == 'Nimrod' && (heroes.includes('Magneto') || heroes.includes('Magneto (AoA)')) && heroes.includes('Professor X') && heroes.includes('Mystique') && heroes.includes('Emma Frost') && (difficulty == 'hard' || difficulty == 'heroic')) {
@@ -2009,6 +2044,60 @@ function getMultiAchievements(gamemode, heroes, difficulty, villain, challenges)
         }
     }
     return availableAchievements;
+}
+//getDCAchievements() function that gets relevant DC achievments
+// param heroes the Array of selected heroes
+// param villain the varaible of the selected villain
+// param challenges the Array of selected challenges
+// param difficulty the varaible of the selected difficulty
+// param gamemode the varaible of the selected game mode
+function getDCAchievements(heroes, villain, challenges, difficulty, gamemode) {
+    const available = [];
+
+    if (gamemode === 'commander') available.push("Win a game in Commander Solo Mode.");
+    if (heroes.length === 2) available.push("Win a game with 2 Players.");
+    if (heroes.length === 3) available.push("Win a game with 3 Players.");
+    if (heroes.length === 4) available.push("Win a game with 4 Players.");
+
+    available.push(
+        "Complete all Mission cards.",
+        "Win without any Hero being KO'd.",
+        "Win without the Villain ever causing an Overflow.",
+        "Win before the 6th Master Plan card is played.",
+        "Win without using any Special Effect cards.",
+        "Win without any Hero taking damage.",
+        "Win without using any Action tokens.",
+        "Win with all Equipment in play facedown by the end."
+    );
+
+    if (difficulty === 'moderate' || difficulty === 'hard' || difficulty === 'heroic') {
+        available.push(
+            "Complete all Mission cards with Moderate Challenge.",
+            "Win without any Hero being KO'd with Moderate Challenge."
+        );
+    }
+    if (difficulty === 'hard' || difficulty === 'heroic') {
+        available.push(
+            "Complete all Mission cards with Hard Challenge.",
+            "Win without any Hero being KO'd with Hard Challenge.",
+            "Defeat any Villain with Hard Challenge and no Equipment."
+        );
+        available.push(...getDCVillainFights(villain));
+    }
+
+    if (gamemode === 'supervillain' || gamemode === 'superVillain') {
+        if (heroes.length === 2) available.push("Defeat the Super-Villain with 2 Heroes.", "Play all Super Hero cards on a single Villain turn (with 2 Heroes).");
+        if (heroes.length === 3) available.push("Defeat the Super-Villain with 3 Heroes.", "Play all Super Hero cards on a single Villain turn (with 3 Heroes).");
+        if (heroes.length === 4) available.push("Defeat the Super-Villain with 4 Heroes.", "Play all Super Hero cards on a single Villain turn (with 4 Heroes).");
+        available.push(
+            "Defeat the Super-Villain without using any Super Hero card.",
+            "Defeat the Super-Villain without using any Action tokens.",
+            "Win as the Super-Villain without using any Super-Villain card."
+        );
+    }
+
+    available.push(...getDCHeroFeats(heroes, villain));
+    return available;
 }
 
 // getVillainFights() function that gets relevant Seaosn 1 Villain Fights achievements
@@ -3024,6 +3113,102 @@ function getMultiVillainFights(villain, challenges) {
 
     return villainFightsAchievements;
 }
+// getDCVillainFights() function that gets relevant DC Villain Fights achievements
+// param villain the varaible of the selected villain
+function getDCVillainFights(villain) {
+    const map = {
+        'The Joker': ['Defeat The Joker before the "Final Laugh" card is revealed.'],
+        'Darkseid': ['Defeat Darkseid with 3 (or more) Life Equation cards still unclaimed.'],
+        'Lex Luthor': ['Defeat Lex Luthor with no cards left in the Master Plan deck.'],
+        'The Cheetah': ["Defeat The Cheetah with no Hero ever being KO'd during the game."],
+        'Hush': ['Defeat Hush with 3 or more cards remaining in his Master Plan deck.'],
+        'The Joker & Harley Quinn': ['Defeat The Joker & Harley Quinn without them ever activating Kidnapping.'],
+        'Superman (Controlled)': ["Defeat Superman (Controlled) without Poison Ivy ever reaching the Heroes' starting Location."],
+        'Doomsday': ['Defeat Doomsday.'],
+        'Brainiac': ['Defeat Brainiac with 6 or less Thugs on the "Rescue Civilians" Mission.'],
+        'Bane': ['Defeat Bane.'],
+        'Red Hood': ['Defeat Red Hood with the Vigilante Track on 15 or lower.'],
+        'Catwoman': ['Defeat Catwoman with the Heist Plan Track on 4 or lower.'],
+        'Two-Face': ['Defeat Two-Face.'],
+        'The Riddler': ['Defeat The Riddler.', 'Defeat The Riddler after finding his secret.'],
+        'The Penguin': ['Defeat The Penguin.'],
+        'Poison Ivy': ['Defeat Poison Ivy after defeating Controlled Superman by reducing him to zero Health.'],
+        'Killer Croc': ['Defeat Killer Croc by dealing the final blow with a Hero having a KO token.'],
+        'Scarecrow': ['Defeat Scarecrow.'],
+        'Man-Bat': ['Defeat Man-Bat with no Hero being removed from the game.'],
+        'Mr. Freeze': ['Defeat Mr. Freeze.'],
+        'Deathstroke': ["Defeat Deathstroke with no more than a single Hero being KO'd once."],
+        'Trigon': ['Defeat Trigon in his Hard Mode.'],
+        'Star Sapphire': ['Defeat Star Sapphire.'],
+        'Sinestro': ['Defeat Sinestro with 2 or more Will/Fear tokens with the Will side up.'],
+        'Larfleeze': ['Defeat Larfleeze with the Greed Pool having 12 or less Action tokens.'],
+        'Indigo-1': ['Defeat Indigo-1.'],
+        'Atrocitus': ['Defeat Atrocitus with the Revenge Tracker on 16 or lower.'],
+        'Ares': ['Defeat Ares with the War Tracker on 16 or lower.'],
+        'Bizarro': ['Lose against Bizarro.'],
+        'Black Hand': ['Defeat Black Hand with no Hero being Zombified.'],
+        'Black Adam': ['Defeat Black Adam.'],
+        'Black Manta': ["Defeat Black Manta with Aquaman (or any alternate Hero) never being KO'd."],
+        'Black Mask': ['Defeat Black Mask.'],
+        'Captain Boomerang': ['Defeat Captain Boomerang with 3 or more Threats still in play.'],
+        'Captain Cold': ['Defeat Captain Cold.'],
+        'Clayface': ['Defeat Clayface with the Fame Tracker on 6 or lower.'],
+        'Cyborg Superman': ['Defeat Cyborg Superman.'],
+        'Deadshot': ['Defeat Deadshot with no more than 2 KO tokens on his dashboard.'],
+        'Despero': ['Defeat Despero with no more than 5 crisis tokens on his dashboard.'],
+        'General Zod': ['Defeat General Zod with 3 or fewer Sunstone tokens in play.'],
+        'Gorilla Grodd': ['Defeat Gorilla Grodd with 4 or fewer Hero cards facedown in the Storyline.'],
+        'Mr. Mxyzptlk': ['Defeat Mr. Mxyzptlk playing in his Hard Mode.'],
+        'Mongul': ['Defeat Mongul without ever triggering an Overflow.'],
+        'Ocean Master': ['Defeat Ocean Master.'],
+        'Parasite': ['Defeat Parasite when there are no cards left in the Master Plan deck.'],
+        "Ra's al Ghul": ["Defeat Ra's al Ghul."],
+        'Reverse-Flash': ['Defeat Reverse Flash in 3 consecutive games, without losses.'],
+        'Solomon Grundy': ['Defeat Solomon Grundy.'],
+        'Starro': ['Defeat Starro with no Heroes being removed from play.'],
+        'Steppenwolf': ['Defeat Steppenwolf with no more than a single KO token among all Heroes.'],
+        'Talia Al Ghul': ['Defeat Talia al Ghul without her completing a single Agenda.'],
+        'The Batman Who Laughs': ['Defeat The Batman Who Laughs.'],
+        'Lobo': ['Defeat Lobo without any Hero being removed from play.'],
+        'Condiment King': ['Defeat Condiment King.'],
+        'Parallax': ['Defeat Parallax with an all-Lanterns team.'],
+        'Suicide Squad': ['Defeat Suicide Squad (multi-Villain fight) in your pre-written order of 6 members.']
+    };
+    const mainVillainAchievements = {
+        'Harley Quinn': 'Defeat Harley Quinn as the Main Villain.',
+        'King Shark': 'Defeat King Shark as the Main Villain.',
+        'Bloodsport': 'Defeat Bloodsport as the Main Villain.',
+        'Polka Dot Man': 'Defeat Polka Dot Man as the Main Villain.',
+        'Peacemaker': 'Defeat Peacemaker as the Main Villain.',
+        'Rick Flag': 'Defeat Rick Flag as the Main Villain.'
+    };
+
+    const accompliceAchievements = {
+        'Harley Quinn': 'Defeat Harley Quinn as the Accomplice.',
+        'King Shark': 'Defeat King Shark as the Accomplice.',
+        'Bloodsport': 'Defeat Bloodsport as the Accomplice.',
+        'Polka Dot Man': 'Defeat Polka Dot Man as the Accomplice.',
+        'Peacemaker': 'Defeat Peacemaker as the Accomplice.',
+        'Rick Flag': 'Defeat Rick Flag as the Accomplice.'
+    };
+    const results = [];
+    const match = typeof villain === 'string'
+        ? villain.match(/^(.+?)\s+with\s+(.+)$/)
+        : null;
+
+    if (match) {
+        const mainVillain = match[1].trim();
+        const accomplice = match[2].trim();
+
+        if (map[mainVillain]) results.push(...map[mainVillain]);
+        if (mainVillainAchievements[mainVillain]) results.push(mainVillainAchievements[mainVillain]);
+        if (accompliceAchievements[accomplice]) results.push(accompliceAchievements[accomplice]);
+    } else if (map[villain]) {
+        results.push(...map[villain]);
+    }
+
+    return results;
+}
 
 // getHeroFeats() function that gets relevant Seaosn 1 Hero Feats achievements
 // param heroes the Array of selected heroes
@@ -3487,7 +3672,7 @@ function getXHeroFeats(heroes, villain, challenges, gamemode, additional) {
         heroFeatsAchievements.push('Defeat a Villain using the Sentinel III Challenge');
     }
     if (villain == 'Phoenix Force' && !heroes.includes('Hope Summers')) {
-        heroFeatsAchievements.psuh('Win the Phoenix 5 campaign without Hope Summers in your team');
+        heroFeatsAchievements.push('Win the Phoenix 5 campaign without Hope Summers in your team');
     }
     if (challenges.includes('hazardouslocations')) {
         heroFeatsAchievements.push('Defeat a Villain using the Hazardous Locations Challenge');
@@ -3705,7 +3890,7 @@ function getXHeroFeats(heroes, villain, challenges, gamemode, additional) {
         heroFeatsAchievements.push('Where walks the Juggernaut: Defeat Juggernaut with Human Torch in your team');
     }
     if (villain == 'Stryfe' && heroes.includes('Cable')) {
-        heroFeatsAchievements.includes('Clones War: Defeat Stryfe with Cable in your team');
+        heroFeatsAchievements.push('Clones War: Defeat Stryfe with Cable in your team');
     }
     if (villain == 'Mister Sinister' && (heroes.includes('Jean Grey') || heroes.includes('Marvel Girl')) && (heroes.includes('Cyclops') || heroes.includes('Cyclops (First Class)')) && heroes.includes('Cable')) {
         heroFeatsAchievements.push('All in the Family: Defeat Mister Sinister with Jean Grey, Cyclops, and Cable in your team');
@@ -3755,7 +3940,7 @@ function getXHeroFeats(heroes, villain, challenges, gamemode, additional) {
     if (villain == 'Callisto' && (heroes.includes('Storm') || heroes.includes('Storm (Mohawk)'))) {
         heroFeatsAchievements.push('Fight for Leadership: Defeat Callisto with Storm in your team');
     }
-    if (villain == 'Dark Phoenix' && heroes.push('Phoenix') && (heroes.includes('Jean Grey') || heroes.includes('Marvel Girl'))) {
+    if (villain == 'Dark Phoenix' && heroes.includes('Phoenix') && (heroes.includes('Jean Grey') || heroes.includes('Marvel Girl'))) {
         heroFeatsAchievements.push('Phoenix Fight: Defeat Dark Phoenix with Phoenix and Jean Gray in your team');
     }
     if (villain == 'Namor') {
@@ -3833,7 +4018,6 @@ function getSpiderHeroFeats(heroes, villain, challenges) {
 // param villain the varaible of the selected villain
 // param heroes the Array of selected heroes
 // param challenges the Array of selected challenges
-
 // returns 'heroFeatsAchievements', an Array with all relevant achievements
 function getMultiHeroFeats(difficulty, villain, heroes, challenges) {
     //Array that holds all relevant Hero Feats Achievements
@@ -3933,7 +4117,7 @@ function getMultiHeroFeats(difficulty, villain, heroes, challenges) {
                 }
             }
             if (onlyInhumans) {
-                availableAchievements.push('I Am Inhuman… or I Will Be: Win with Moon Girl & Devil Dinosaur and only other Inhumans in your team (Black Bolt, Medusa, Lockjaw, Crystal, Karnak, Gorgon, Triton, Ms. Marvel)');
+                heroFeatsAchievements.push('I Am Inhuman… or I Will Be: Win with Moon Girl & Devil Dinosaur and only other Inhumans in your team (Black Bolt, Medusa, Lockjaw, Crystal, Karnak, Gorgon, Triton, Ms. Marvel)');
             } 
         }
         if (heroes.includes('Red Guardian') && heroes.includes('Ursa Major') && heroes.includes('Darkstar') && heroes.length == 3) {
@@ -4075,7 +4259,7 @@ function getMultiHeroFeats(difficulty, villain, heroes, challenges) {
         if (challenges.includes('finfangfoom')) {
             heroFeatsAchievements.push('Defeat any Villain with Fin Fang Foom as an additional Challenge');
         }
-        if (villain == 'Mole Man' && heroes.includes('Mister Fantaatic') && heroes.includes('Invisible Woman') && heroes.includes('The Thing') && heroes.includes('Human Torch')) {
+        if (villain == 'Mole Man' && heroes.includes('Mister Fantastic') && heroes.includes('Invisible Woman') && heroes.includes('The Thing') && heroes.includes('Human Torch')) {
             heroFeatsAchievements.push('Number 1: Defeat Mole Man with all 4 members of the Fantastic Four as your team');
         }
         if (villain == 'Blastaar' && (heroes.includes('Nova') || heroes.includes('Nova Prime'))) {
@@ -4141,10 +4325,140 @@ function getMultiHeroFeats(difficulty, villain, heroes, challenges) {
 
     return heroFeatsAchievements;
 }
+// getDCHeroFeats() function that gets relevant DC Hero Feats achievements
+// param heroes the Array of selected heroes
+// param villain the varaible of the selected villain
+function getDCHeroFeats(heroes, villain) {
+    const feats = [];
+    const has = (name) => heroes.includes(name);
+
+    const heroMap = {
+        'Cyborg': 'Upgrade Complete: Win any game with Cyborg playing all his cards with a Special Effect by the end.',
+        'Aquaman': 'Ruler of Two Worlds: Win any game with Aquaman defeating at least 1 Thug and rescuing at least 1 Civilian on the same turn, twice.',
+        'Superman': "Symbol of Hope: Win any game with Superman where he is never KO'd and rescues at least 3 Civilians.",
+        'Wonder Woman': 'Warrior and Diplomat: Win any game with Wonder Woman placing the last token on 2 Threats.',
+        'The Flash': 'Time to Save the Day: Win any game with The Flash performing 6 or more Actions in a single turn.',
+        'Batman': 'Prepared for Anything: Win any game with Batman ending with 2 or more unspent Action tokens.',
+        'Batman (Classic)': 'I Am the Night: Win any game with Batman (Classic) activating his Equipment cards 4 or more times overall.',
+        'Catwoman (Goggles)': "Nine Lives, No Regrets: Win any game with Catwoman (Goggles) never being KO'd.",
+        'Superman (Controlled)': 'Green Kryptonite: Win any game with Superman (Controlled) dealing at least 1 damage to another Hero.',
+        'Huntress': 'Crossbow Justice: Win any game with Huntress defeating 4 or more Thugs.',
+        'Supergirl': 'Last Daughter of Krypton: Win any game with Supergirl dealing the final blow to the Villain.',
+        'Steel': "Man of Iron: Win any game with Steel avoiding being KO'd by using his Steel Power Armor effect.",
+        'Krypto': 'Super-Dog to the Rescue: Win any game with Krypto placing the last token on the Rescue Civilians Mission.',
+        'Red Hood': "No Capes, No Rules: Win any game with Red Hood and without anyone ever being KO'd.",
+        'Batman (Armor)': 'Dark Knight Enforcer: Win any game with Batman (Armor) dealing the last damage to a Henchman or Villain.',
+        'Robin (Damian Wayne)': "Assassin's Precision: Win any game with Robin (Damian Wayne) placing more Thugs on the Defeat Thugs Mission than any other Hero.",
+        'Batgirl (Cassandra Cain)': 'Silent Strike: Win any game with Batgirl (Cassandra Cain) activating Stealth after the Villain ends their movement in her Location.',
+        'Robin (Dick Grayson)': 'Leader in Training: Win any game with Robin (Dick Grayson) activating his "Lead by Example" Special Effect 3 or more times.',
+        'Beast Boy': 'Form and Function: Win any game with Beast Boy swapping Animal Forms 3 or more times.',
+        'Starfire': 'Alien Fury: Win any game with Starfire defeating 3 or more Thugs in a single turn.',
+        'Raven': 'Soul-Self Unleashed: Win any game with Raven never playing a Hero card with no Special Effects on it.',
+        'Hal Jordan': 'Will of the Corps: Win any game with Hal Jordan discarding 2 or more Crisis tokens by activating Incredible Will.',
+        'Saint Walker': 'Beacon of Hope: Win any game with Saint Walker playing 2 or more Hero cards with Special Effects.',
+        'Indigo-1': 'Threads of Compassion: Win any game with Indigo-1 stunning 2 or more Henchmen.',
+        'Star Sapphire': "Love's Shield: Win any game with Carol Ferris playing both Love Attunement cards.",
+        'Kyle Rayner': 'Spectrum Beacon: Win any game with Kyle Rayner playing 3 or more Spectrum Dominance cards.',
+        'Shazam!': "Champion's Might: Win any game with Shazam! never playing a Hero card with 2 symbols at the bottom.",
+        'The Atom': 'Small but Mighty: Win any game with The Atom playing 3 or more Hero cards with Special Effects.',
+        'Black Canary': 'Canary Cry: Win any game with Black Canary stunning 2 or more Henchmen or Villains.',
+        'Hawkman': 'Reincarnated Protector: Win any game with Hawkman cancelling at least 1 Overflow effect.',
+        'Doctor Fate': 'Mystic Mastery: Win any game with Doctor Fate playing 3 or more Spell cards.',
+        'Atom Smasher': 'Increasing Impact: Win any game with Atom Smasher playing both Mass Increase cards.',
+        'Cyclone': 'Bringer of the Storm: Win any game with Cyclone defeating 2 Thugs by playing Air Blasts.',
+        'Black Adam': "Anti Hero's Stand: Win any game with Black Adam playing 3 or more Hero cards with Special Effects.",
+        'Harley Quinn': 'Mayhem Maestra: Win any game with Harley Quinn playing at least one Mayhem card and activating her Unexpected Reappearance effect.',
+        'King Shark': 'Meat is Back on the Menu: Win any game with King Shark discarding 3 or more Thugs/Civilians and activating his Comeback Stronger effect.',
+        'Bloodsport': "Everything's a Weapon: Win any game with Bloodsport playing at least one Marksmanship card and activating his Last Shot effect.",
+        'Polka Dot Man': "My Mother Everywhere: Win any game with Polka Dot Man gaining 2 or more Wild Action tokens and activating his Next time I'll Be More Prepared effect.",
+        'Peacemaker': 'For Peace: Win any game with Peacemaker activating his Peacemaking effect.',
+        'Rick Flag': 'Field Leader: Win any game with Rick Flag playing Leadership and activating his Taking You Down With Me effect.',
+        'Gleek': 'Super Sidekick: Win any game with Gleek activating his Bucket Holder effect at least twice.',
+        'Black Lightning': 'Shocking Justice: Win any game with Black Lightning playing both Electro-Blast cards.',
+        'Blue Beetle': 'Scarab Sync: Win any game with Blue Beetle gaining 3 or more Action Tokens.',
+        'Booster Gold': 'Future Perfect: Win any game with Booster Gold activating Time Travel.',
+        'Deadman': "Possession Obsession: Win any game with Deadman never being KO'd.",
+        'Etrigan the Demon': "Speak the Rhyme, It's Showtime: Win any game with Etrigan the Demon playing all 4 of his Hero cards with Special Effects.",
+        'Firestorm': 'Fusion Frenzy: Win any game with Firestorm never playing a Firestorm Hero card with no Special Effects on it.',
+        'Green Arrow': 'Bullseye: Win any game with Green Arrow playing both Archery Skills and Bag of Trick Arrows cards.',
+        'Hawkgirl': 'Reincarnated Warrior: Win any game with Hawkgirl playing both Reincarnated Knowledge cards.',
+        'Jonah Hex': 'Scarred but Sharp: Win any game with Jonah Hex ending with exactly 1 Hero card in hand.',
+        'Katana': "Soultaker's Toll: Win any game with Katana defeating 5 or more Thugs.",
+        'Martian Manhunter': 'Shapeshifter Supreme: Win any game with Martian Manhunter never playing a Martian Manhunter card with no Special Effects on it.',
+        'Mera': 'Queen of Tides: Win any game with Mera end her turn at least once in every Location with a Water token.',
+        'Plastic Man': 'Elastic Justice: Win any game with Plastic Man using the Elasticity effect in each of his turns.',
+        'Power Girl': 'Kryptonian Grit: Win any game with Power Girl playing both Kryptonian Physiology cards.',
+        'Red Tornado': 'Winds of Justice: Win any game with Red Tornado playing 2 or more Vortex Generation cards.',
+        'Stargirl': 'Cosmic Champion: Win any game with Stargirl rescuing 5 or more Civilians.',
+        'S.T.R.I.P.E.': 'Armored Guardian: Win any game with S.T.R.I.P.E. preventing damage 3 times.',
+        'Swamp Thing': 'Green Awakening: Win any game with Swamp Thing activating both Immortality cards.',
+        'The Question': 'Giving the Right Answers: Win any game with The Question gaining 5 or more Action tokens.',
+        'Vixen': 'Spirit of the Wild: Win any game with Vixen playing 3 different Hero cards with Special Effects.',
+        'Wildcat': 'One More Round: Win any game with Wildcat activating A Few Lives Left effect 2 or more times.',
+        'Constantine': 'Hell of a Gambit: Win any game with Constantine activating his Greater Exorcism effect.',
+        'Zatanna': 'Backwards Victory: Win any game with Zatanna only playing cards with a Special Effect.',
+        'Lobo': 'Space Dolphins Guardian: Win any game with Lobo playing Space Dolphins.',
+        'Arm-Fall-Off-Boy': 'Detachable Success: Win any game with Arm-Fall-Off-Boy using his Removable Limbs effect to deal the last damage to a Henchmen or Villain.',
+        'Captain Boomerang': 'Ricochet Wreckage: Win any game with Captain Boomerang playing 3 or more cards with the word "Boomerang" on their title.',
+        'Deadshot': 'One Shot, One Kill: Win any game with Deadshot activating his Revenge Shot effect.',
+        'Captain Cold': 'Absolute Zero: Win any game with Captain Cold stopping the movement of a Villain with Cryogen Wall.',
+        'Bizarro': 'Do Opposite Thing Good!: Win any game with Bizarro by fulfilling the Heroic Goal.',
+        'Poison Ivy': 'Green is Deadlier: Win any game with Poison Ivy playing 2 or more Deadly Touch cards.'
+    };
+
+    for (const h of heroes) {
+        if (heroMap[h]) feats.push(heroMap[h]);
+    }
+    if (has('Batman (Classic)') && has('Robin (Tim Drake)')) {
+        feats.push('The Bat and the Bird: Win any game with Batman (Classic) and Robin (Tim Drake) in which Robin is never KO\'d.');
+    }
+    if (has('Robin (Tim Drake)')) {
+        feats.push('Calculated Risks: Win any game with Robin (Tim Drake) never delivering the final blow to any Henchmen or Villain.');
+    }
+    if (has('Red Hood')) {
+        feats.push('Mercy is a Luxury Left in the Grave: Win any game with Red Hood without using Heroic Action tokens.');
+    }
+    if (has('Batgirl') && has('Spoiler')) {
+        feats.push('Batgirls Team-Up: Win any game with both Batgirl and Spoiler in the team when you activate Spoiler\'s "Batgirls Team-Up" Special Effect.');
+    }
+    if (has('Zan') && has('Jayna')) {
+        feats.push('Double Trouble: Win any game with Zan and Jayna both playing all their Wonder Twins Powers, Activate! cards (4 cards in total).');
+    }
+    if (heroes.length === 4 && heroes.some(h => h.startsWith('Batman')) && heroes.some(h => h.startsWith('Robin')) && heroes.some(h => h.startsWith('Batgirl')) && has('Nightwing')) {
+        feats.push('Legacy Lives On: Win any 4-Hero game with a team consisting of any Batman, Robin, Batgirl, and Nightwing.');
+    }
+
+    // Breakout Mode Feats
+    const breakoutMap = {
+        'Two-Face': 'Justice is a Coin Toss: Win while Escaping from Arkham with Two-Face.',
+        'The Riddler': 'Riddle me this: Who just walked free?: Win while Escaping from Arkham with The Riddler.',
+        'The Penguin': 'The Bird has Flown the Coop: Win while Escaping from Arkham with The Penguin.',
+        'Poison Ivy': 'Nature Always Finds a Way Out: Win while Escaping from Arkham with Poison Ivy.',
+        'Killer Croc': 'Through the Sewers to Freedom: Win while Escaping from Arkham with Killer Croc.',
+        'Scarecrow': "Fear Wasn't the Cage - It Was the Key: Win while Escaping from Arkham with Scarecrow.",
+        'Mr. Freeze': 'Cold Calculation... Perfect Escape: Win while Escaping from Arkham with Mr. Freeze.',
+        'Man-Bat': 'From Cell to Sky in One Wingbeat: Win while Escaping from Arkham with Man-Bat.',
+        'Bane': 'You merely adopted the cell. I was born in it... then broke it: Win while Escaping from Arkham with Bane.',
+        'Clayface': 'Slipped Right Through Your Fingers: Win while Escaping from Arkham with Clayface.',
+        'Harley Quinn': "Puddin', I busted out with style and a smile!: Win while Escaping from Arkham with Harley Quinn.",
+        'The Joker': "Punchline? I'm out!: Win while Escaping from Arkham with The Joker."
+    };
+    for (const h of heroes) {
+        if (breakoutMap[h]) feats.push(breakoutMap[h]);
+    }
+    if (has('The Joker')) feats.push('Why so alone? HAHAHA!: Be the sole winner by Escaping from Arkham with Joker.');
+    if (villain === 'Batman') feats.push('Outsmart the Bat: Win against Batman as the Antagonist.');
+    if (villain === 'Superman') feats.push("Even Krypton Couldn't Hold Us: Win against Superman as the Antagonist.");
+    if (villain === 'The Flash') feats.push('Too Slow: Win against Flash as the Antagonist.');
+    if (villain === 'Wonder Woman') feats.push('Not Even the Lasso Could Tie Us Down: Win against Wonder Woman as the Antagonist.');
+
+    return feats;
+}
 
 // checkAntiHero() function that checks selected heroes for anti heroes
 // param heroes the Array of selected heroes
 // returns 'antiHeroPresent', a String that identifies how many antiheroes
+//FIXME add DC Antiheroes
 function checkAntiHero(heroes) { 
     //Array with all anti heroes
     //FIXME Add DC dualmodes //
@@ -4174,6 +4488,7 @@ function checkAntiHero(heroes) {
 // checkStartingHandHeroes() function that checks selected heroes for heroes with Starting Hand cards
 // param heroes the Array of selected heroes
 // returns 'startingHandHeroesPresent', a String that identifies how many Starting Hand heroes
+//FIXME add DC starting hand heroes
 function checkStartingHandHeroes(heroes) {
     //Array with all heroes with Starting Hand cards
     //FIXME Add DC startingHandHeroes //
@@ -4203,6 +4518,7 @@ function checkStartingHandHeroes(heroes) {
 // getAvailableTeams() function that checks selected heroes for available teams
 // param heroes the Array of selected heroes
 // returns 'heroTeams', an Array of qualifying team names
+//FIXME add DC teams
 function getAvailableTeams(heroes) {
     //Array of Objects with a team name and a roster
     //FIXME add DC teams //
@@ -4586,15 +4902,339 @@ function showAllAchievements() {
         label.appendChild(br);
         availableAchievementsMulti.appendChild(label);
     }
+
+    //Array with all achievements from DC
+    let dcAchievements = [
+        // Basic Achievements
+        "Win a game in Commander Solo Mode.",
+        "Win a game with 2 Players.",
+        "Win a game with 3 Players.",
+        "Win a game with 4 Players.",
+        "Complete all Mission cards.",
+        "Complete all Mission cards with Moderate Challenge.",
+        "Complete all Mission cards with Hard Challenge.",
+        "Win without any Hero being KO'd.",
+        "Win without any Hero being KO'd with Moderate Challenge.",
+        "Win without any Hero being KO'd with Hard Challenge.",
+        "Win without the Villain ever causing an Overflow.",
+        "Win before the 6th Master Plan card is played.",
+        "Win without using any Special Effect cards.",
+        "Win without any Hero taking damage.",
+        "Win without using any Action tokens.",
+        "Win with all Equipment in play facedown by the end.",
+
+        // Super-Villain Feats
+        "Defeat the Super-Villain with 2 Heroes.",
+        "Defeat the Super-Villain with 3 Heroes.",
+        "Defeat the Super-Villain with 4 Heroes.",
+        "Defeat the Super-Villain without using any Super Hero card.",
+        "Defeat the Super-Villain without using any Action tokens.",
+        "Play all Super Hero cards on a single Villain turn (with 2 Heroes).",
+        "Play all Super Hero cards on a single Villain turn (with 3 Heroes).",
+        "Play all Super Hero cards on a single Villain turn (with 4 Heroes).",
+        "Win as the Super-Villain without using any Super-Villain card.",
+
+        // Villain Fights (Hard Challenge)
+        'Defeat The Joker before the "Final Laugh" card is revealed.',
+        "Defeat Darkseid with 3 (or more) Life Equation cards still unclaimed.",
+        "Defeat Lex Luthor with no cards left in the Master Plan deck.",
+        "Defeat The Cheetah with no Hero ever being KO'd during the game.",
+        "Defeat Hush with 3 or more cards remaining in his Master Plan deck.",
+        "Defeat The Joker & Harley Quinn without them ever activating Kidnapping.",
+        "Defeat Superman (Controlled) without Poison Ivy ever reaching the Heroes' starting Location.",
+        "Defeat Doomsday.",
+        "Defeat Brainiac with 6 or less Thugs on the \"Rescue Civilians\" Mission.",
+        "Defeat Bane.",
+        "Defeat Red Hood with the Vigilante Track on 15 or lower.",
+        "Defeat Catwoman with the Heist Plan Track on 4 or lower.",
+        "Defeat Two-Face.",
+        "Defeat The Riddler.",
+        "Defeat The Riddler after finding his secret.",
+        "Defeat The Penguin.",
+        "Defeat Poison Ivy after defeating Controlled Superman by reducing him to zero Health.",
+        "Defeat Killer Croc by dealing the final blow with a Hero having a KO token.",
+        "Defeat Scarecrow.",
+        "Defeat Man-Bat with no Hero being removed from the game.",
+        "Defeat Mr. Freeze.",
+        "Defeat Deathstroke with no more than a single Hero being KO'd once.",
+        "Defeat Trigon in his Hard Mode.",
+        "Defeat Star Sapphire.",
+        "Defeat Sinestro with 2 or more Will/Fear tokens with the Will side up.",
+        "Defeat Larfleeze with the Greed Pool having 12 or less Action tokens.",
+        "Defeat Indigo-1.",
+        "Defeat Atrocitus with the Revenge Tracker on 16 or lower.",
+        "Defeat Ares with the War Tracker on 16 or lower.",
+        "Lose against Bizarro.",
+        "Defeat Black Hand with no Hero being Zombified.",
+        "Defeat Black Adam.",
+        "Defeat Black Manta with Aquaman (or any alternate Hero) never being KO'd.",
+        "Defeat Black Mask.",
+        "Defeat Captain Boomerang with 3 or more Threats still in play.",
+        "Defeat Captain Cold.",
+        "Defeat Clayface with the Fame Tracker on 6 or lower.",
+        "Defeat Cyborg Superman.",
+        "Defeat Deadshot with no more than 2 KO tokens on his dashboard.",
+        "Defeat Despero with no more than 5 crisis tokens on his dashboard.",
+        "Defeat General Zod with 3 or fewer Sunstone tokens in play.",
+        "Defeat Gorilla Grodd with 4 or fewer Hero cards facedown in the Storyline.",
+        "Defeat Mr. Mxyzptlk playing in his Hard Mode.",
+        "Defeat Mongul without ever triggering an Overflow.",
+        "Defeat Ocean Master.",
+        "Defeat Parasite when there are no cards left in the Master Plan deck.",
+        "Defeat Ra's al Ghul.",
+        "Defeat Reverse Flash in 3 consecutive games, without losses.",
+        "Defeat Solomon Grundy.",
+        "Defeat Starro with no Heroes being removed from play.",
+        "Defeat Steppenwolf with no more than a single KO token among all Heroes.",
+        "Defeat Talia al Ghul without her completing a single Agenda.",
+        "Defeat The Batman Who Laughs.",
+        "Defeat Lobo without any Hero being removed from play.",
+        "Defeat Condiment King.",
+        "Defeat Parallax with an all-Lanterns team.",
+        "Defeat Suicide Squad (multi-Villain fight) in your pre-written order of 6 members.",
+        "Defeat Task Force X.",
+        "Defeat Harley Quinn as the Main Villain.",
+        "Defeat Harley Quinn as the Accomplice.",
+        "Defeat King Shark as the Main Villain.",
+        "Defeat King Shark as the Accomplice.",
+        "Defeat Bloodsport as the Main Villain.",
+        "Defeat Bloodsport as the Accomplice.",
+        "Defeat Polka Dot Man as the Main Villain.",
+        "Defeat Polka Dot Man as the Accomplice.",
+        "Defeat Peacemaker as the Main Villain.",
+        "Defeat Peacemaker as the Accomplice.",
+        "Defeat Rick Flag as the Main Villain.",
+        "Defeat Rick Flag as the Accomplice.",
+
+        // Hero Feats
+        "Defeat any Villain with Hard Challenge and no Equipment.",
+        "Upgrade Complete: Win any game with Cyborg playing all his cards with a Special Effect by the end.",
+        "Ruler of Two Worlds: Win any game with Aquaman defeating at least 1 Thug and rescuing at least 1 Civilian on the same turn, twice.",
+        "Symbol of Hope: Win any game with Superman where he is never KO'd and rescues at least 3 Civilians.",
+        "Warrior and Diplomat: Win any game with Wonder Woman placing the last token on 2 Threats.",
+        "Time to Save the Day: Win any game with The Flash performing 6 or more Actions in a single turn.",
+        "Prepared for Anything: Win any game with Batman ending with 2 or more unspent Action tokens.",
+        "I Am the Night: Win any game with Batman (Classic) activating his Equipment cards 4 or more times overall.",
+        "The Bat and the Bird: Win any game with Batman (Classic) and Robin (Tim Drake) in which Robin is never KO'd.",
+        "Calculated Risks: Win any game with Robin (Tim Drake) never delivering the final blow to any Henchmen or Villain.",
+        "Nine Lives, No Regrets: Win any game with Catwoman (Goggles) never being KO'd.",
+        "Green Kryptonite: Win any game with Superman (Controlled) dealing at least 1 damage to another Hero.",
+        "Crossbow Justice: Win any game with Huntress defeating 4 or more Thugs.",
+        "Last Daughter of Krypton: Win any game with Supergirl dealing the final blow to the Villain.",
+        "Man of Iron: Win any game with Steel avoiding being KO'd by using his Steel Power Armor effect.",
+        "Super-Dog to the Rescue: Win any game with Krypto placing the last token on the Rescue Civilians Mission.",
+        "Ladies' Night: Win any game with an all-female Hero team.",
+        "Legacy Lives On: Win any 4-Hero game with a team consisting of any Batman, Robin, Batgirl, and Nightwing.",
+        "No Capes, No Rules: Win any game with Red Hood and without anyone ever being KO'd.",
+        "Mercy is a Luxury Left in the Grave: Win any game with Red Hood without using Heroic Action tokens.",
+        "Dark Knight Enforcer: Win any game with Batman (Armor) dealing the last damage to a Henchman or Villain.",
+        "Assassin's Precision: Win any game with Robin (Damian Wayne) placing more Thugs on the Defeat Thugs Mission than any other Hero.",
+        "Silent Strike: Win any game with Batgirl (Cassandra Cain) activating Stealth after the Villain ends their movement in her Location.",
+        "Spoiling the Plans: Win any game with Spoiler clearing more Threats than any other Hero.",
+        "Batgirls Team-Up: Win any game with both Batgirl and Spoiler in the team when you activate Spoiler's \"Batgirls Team-Up\" Special Effect.",
+        "Leader in Training: Win any game with Robin (Dick Grayson) activating his \"Lead by Example\" Special Effect 3 or more times.",
+        "Form and Function: Win any game with Beast Boy swapping Animal Forms 3 or more times.",
+        "Alien Fury: Win any game with Starfire defeating 3 or more Thugs in a single turn.",
+        "Soul-Self Unleashed: Win any game with Raven never playing a Hero card with no Special Effects on it.",
+        "Will of the Corps: Win any game with Hal Jordan discarding 2 or more Crisis tokens by activating Incredible Will.",
+        "Beacon of Hope: Win any game with Saint Walker playing 2 or more Hero cards with Special Effects.",
+        "Threads of Compassion: Win any game with Indigo-1 stunning 2 or more Henchmen.",
+        "Love's Shield: Win any game with Carol Ferris playing both Love Attunement cards.",
+        "Spectrum Beacon: Win any game with Kyle Rayner playing 3 or more Spectrum Dominance cards.",
+        "Champion's Might: Win any game with Shazam! never playing a Hero card with 2 symbols at the bottom.",
+        "Small but Mighty: Win any game with The Atom playing 3 or more Hero cards with Special Effects.",
+        "Canary Cry: Win any game with Black Canary stunning 2 or more Henchmen or Villains.",
+        "Reincarnated Protector: Win any game with Hawkman cancelling at least 1 Overflow effect.",
+        "Mystic Mastery: Win any game with Doctor Fate playing 3 or more Spell cards.",
+        "Increasing Impact: Win any game with Atom Smasher playing both Mass Increase cards.",
+        "Bringer of the Storm: Win any game with Cyclone defeating 2 Thugs by playing Air Blasts.",
+        "Anti Hero's Stand: Win any game with Black Adam playing 3 or more Hero cards with Special Effects.",
+        "Mayhem Maestra: Win any game with Harley Quinn playing at least one Mayhem card and activating her Unexpected Reappearance effect.",
+        "Meat is Back on the Menu: Win any game with King Shark discarding 3 or more Thugs/Civilians and activating his Comeback Stronger effect.",
+        "Everything's a Weapon: Win any game with Bloodsport playing at least one Marksmanship card and activating his Last Shot effect.",
+        "My Mother Everywhere: Win any game with Polka Dot Man gaining 2 or more Wild Action tokens and activating his Next time I'll Be More Prepared effect.",
+        "For Peace: Win any game with Peacemaker activating his Peacemaking effect.",
+        "Field Leader: Win any game with Rick Flag playing Leadership and activating his Taking You Down With Me effect.",
+        "Double Trouble: Win any game with Zan and Jayna both playing all their Wonder Twins Powers, Activate! cards (4 cards in total).",
+        "Super Sidekick: Win any game with Gleek activating his Bucket Holder effect at least twice.",
+        "Shocking Justice: Win any game with Black Lightning playing both Electro-Blast cards.",
+        "Scarab Sync: Win any game with Blue Beetle gaining 3 or more Action Tokens.",
+        "Future Perfect: Win any game with Booster Gold activating Time Travel.",
+        "Possession Obsession: Win any game with Deadman never being KO'd.",
+        "Speak the Rhyme, It's Showtime: Win any game with Etrigan the Demon playing all 4 of his Hero cards with Special Effects.",
+        "Fusion Frenzy: Win any game with Firestorm never playing a Firestorm Hero card with no Special Effects on it.",
+        "Bullseye: Win any game with Green Arrow playing both Archery Skills and Bag of Trick Arrows cards.",
+        "Reincarnated Warrior: Win any game with Hawkgirl playing both Reincarnated Knowledge cards.",
+        "Scarred but Sharp: Win any game with Jonah Hex ending with exactly 1 Hero card in hand.",
+        "Soultaker's Toll: Win any game with Katana defeating 5 or more Thugs.",
+        "Shapeshifter Supreme: Win any game with Martian Manhunter never playing a Martian Manhunter card with no Special Effects on it.",
+        "Queen of Tides: Win any game with Mera end her turn at least once in every Location with a Water token.",
+        "Elastic Justice: Win any game with Plastic Man using the Elasticity effect in each of his turns.",
+        "Kryptonian Grit: Win any game with Power Girl playing both Kryptonian Physiology cards.",
+        "Winds of Justice: Win any game with Red Tornado playing 2 or more Vortex Generation cards.",
+        "Cosmic Champion: Win any game with Stargirl rescuing 5 or more Civilians.",
+        "Armored Guardian: Win any game with S.T.R.I.P.E. preventing damage 3 times.",
+        "Green Awakening: Win any game with Swamp Thing activating both Immortality cards.",
+        "Giving the Right Answers: Win any game with The Question gaining 5 or more Action tokens.",
+        "Spirit of the Wild: Win any game with Vixen playing 3 different Hero cards with Special Effects.",
+        "One More Round: Win any game with Wildcat activating A Few Lives Left effect 2 or more times.",
+        "Hell of a Gambit: Win any game with Constantine activating his Greater Exorcism effect.",
+        "Backwards Victory: Win any game with Zatanna only playing cards with a Special Effect.",
+        "Space Dolphins Guardian: Win any game with Lobo playing Space Dolphins.",
+        "Detachable Success: Win any game with Arm-Fall-Off-Boy using his Removable Limbs effect to deal the last damage to a Henchmen or Villain.",
+        "Ricochet Wreckage: Win any game with Captain Boomerang playing 3 or more cards with the word \"Boomerang\" on their title.",
+        "One Shot, One Kill: Win any game with Deadshot activating his Revenge Shot effect.",
+        "Absolute Zero: Win any game with Captain Cold stopping the movement of a Villain with Cryogen Wall.",
+        "Do Opposite Thing Good!: Win any game with Bizarro by fulfilling the Heroic Goal.",
+        "Green is Deadlier: Win any game with Poison Ivy playing 2 or more Deadly Touch cards.",
+
+        // Breakout Mode Feats
+        "Justice is a Coin Toss: Win while Escaping from Arkham with Two-Face.",
+        "Riddle me this: Who just walked free?: Win while Escaping from Arkham with The Riddler.",
+        "The Bird has Flown the Coop: Win while Escaping from Arkham with The Penguin.",
+        "Nature Always Finds a Way Out: Win while Escaping from Arkham with Poison Ivy.",
+        "Through the Sewers to Freedom: Win while Escaping from Arkham with Killer Croc.",
+        "Fear Wasn't the Cage - It Was the Key: Win while Escaping from Arkham with Scarecrow.",
+        "Cold Calculation... Perfect Escape: Win while Escaping from Arkham with Mr. Freeze.",
+        "From Cell to Sky in One Wingbeat: Win while Escaping from Arkham with Man-Bat.",
+        "You merely adopted the cell. I was born in it... then broke it: Win while Escaping from Arkham with Bane.",
+        "Slipped Right Through Your Fingers: Win while Escaping from Arkham with Clayface.",
+        "Puddin', I busted out with style and a smile!: Win while Escaping from Arkham with Harley Quinn.",
+        "Punchline? I'm out!: Win while Escaping from Arkham with The Joker.",
+        "Why so alone? HAHAHA!: Be the sole winner by Escaping from Arkham with Joker.",
+        "Outsmart the Bat: Win against Batman as the Antagonist.",
+        "Even Krypton Couldn't Hold Us: Win against Superman as the Antagonist.",
+        "Too Slow: Win against Flash as the Antagonist.",
+        "Not Even the Lasso Could Tie Us Down: Win against Wonder Woman as the Antagonist."
+    ];
+    //Array with all achievements that must be completed on Hard that don't specifically mention it in the text
+    let dcHardAchievements = [
+        // Villain Fights (Hard Challenge)
+        'Defeat The Joker before the "Final Laugh" card is revealed.',
+        "Defeat Darkseid with 3 (or more) Life Equation cards still unclaimed.",
+        "Defeat Lex Luthor with no cards left in the Master Plan deck.",
+        "Defeat The Cheetah with no Hero ever being KO'd during the game.",
+        "Defeat Hush with 3 or more cards remaining in his Master Plan deck.",
+        "Defeat The Joker & Harley Quinn without them ever activating Kidnapping.",
+        "Defeat Superman (Controlled) without Poison Ivy ever reaching the Heroes' starting Location.",
+        "Defeat Doomsday.",
+        "Defeat Brainiac with 6 or less Thugs on the \"Rescue Civilians\" Mission.",
+        "Defeat Bane.",
+        "Defeat Red Hood with the Vigilante Track on 15 or lower.",
+        "Defeat Catwoman with the Heist Plan Track on 4 or lower.",
+        "Defeat Two-Face.",
+        "Defeat The Riddler.",
+        "Defeat The Riddler after finding his secret.",
+        "Defeat The Penguin.",
+        "Defeat Poison Ivy after defeating Controlled Superman by reducing him to zero Health.",
+        "Defeat Killer Croc by dealing the final blow with a Hero having a KO token.",
+        "Defeat Scarecrow.",
+        "Defeat Man-Bat with no Hero being removed from the game.",
+        "Defeat Mr. Freeze.",
+        "Defeat Deathstroke with no more than a single Hero being KO'd once.",
+        "Defeat Trigon in his Hard Mode.",
+        "Defeat Star Sapphire.",
+        "Defeat Sinestro with 2 or more Will/Fear tokens with the Will side up.",
+        "Defeat Larfleeze with the Greed Pool having 12 or less Action tokens.",
+        "Defeat Indigo-1.",
+        "Defeat Atrocitus with the Revenge Tracker on 16 or lower.",
+        "Defeat Ares with the War Tracker on 16 or lower.",
+        "Lose against Bizarro.",
+        "Defeat Black Hand with no Hero being Zombified.",
+        "Defeat Black Adam.",
+        "Defeat Black Manta with Aquaman (or any alternate Hero) never being KO'd.",
+        "Defeat Black Mask.",
+        "Defeat Captain Boomerang with 3 or more Threats still in play.",
+        "Defeat Captain Cold.",
+        "Defeat Clayface with the Fame Tracker on 6 or lower.",
+        "Defeat Cyborg Superman.",
+        "Defeat Deadshot with no more than 2 KO tokens on his dashboard.",
+        "Defeat Despero with no more than 5 crisis tokens on his dashboard.",
+        "Defeat General Zod with 3 or fewer Sunstone tokens in play.",
+        "Defeat Gorilla Grodd with 4 or fewer Hero cards facedown in the Storyline.",
+        "Defeat Mr. Mxyzptlk playing in his Hard Mode.",
+        "Defeat Mongul without ever triggering an Overflow.",
+        "Defeat Ocean Master.",
+        "Defeat Parasite when there are no cards left in the Master Plan deck.",
+        "Defeat Ra's al Ghul.",
+        "Defeat Reverse Flash in 3 consecutive games, without losses.",
+        "Defeat Solomon Grundy.",
+        "Defeat Starro with no Heroes being removed from play.",
+        "Defeat Steppenwolf with no more than a single KO token among all Heroes.",
+        "Defeat Talia al Ghul without her completing a single Agenda.",
+        "Defeat The Batman Who Laughs.",
+        "Defeat Lobo without any Hero being removed from play.",
+        "Defeat Condiment King.",
+        "Defeat Parallax with an all-Lanterns team.",
+        "Defeat Suicide Squad (multi-Villain fight) in your pre-written order of 6 members.",
+        "Defeat Task Force X.",
+        "Defeat Harley Quinn as the Main Villain.",
+        "Defeat Harley Quinn as the Accomplice.",
+        "Defeat King Shark as the Main Villain.",
+        "Defeat King Shark as the Accomplice.",
+        "Defeat Bloodsport as the Main Villain.",
+        "Defeat Bloodsport as the Accomplice.",
+        "Defeat Polka Dot Man as the Main Villain.",
+        "Defeat Polka Dot Man as the Accomplice.",
+        "Defeat Peacemaker as the Main Villain.",
+        "Defeat Peacemaker as the Accomplice.",
+        "Defeat Rick Flag as the Main Villain.",
+        "Defeat Rick Flag as the Accomplice."
+    ];
+    let containsDCHardAchievements = false;
+    //variable for relevant list element
+    const availableAchievementsDC = document.getElementById('available-achievements-dc');
+    //WHILE the list has a non-null node
+    while (availableAchievementsDC.hasChildNodes && availableAchievementsDC.firstChild != null) {
+        //remove all nodes
+        availableAchievementsDC.removeChild(availableAchievementsDC.firstChild);
+    }
+    //FOR each achievement add a checkbox element with label
+    for (let i = 0; i < dcAchievements.length; i++) {
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.id = `dcachievement${i}`;
+        box.name = "achieves"
+        box.value = dcAchievements[i];
+
+        //variable that gets and holds all achievements saved in localStorage    
+        let completedAchievements = JSON.parse(localStorage.getItem('achievements')) || [];
+        //variable for the current achievement
+        let current = dcAchievements[i];
+        //FOR each saved achievement
+        for (let j = 0; j < completedAchievements.length; j++) {
+            let currentComplete = completedAchievements[j];
+            //IF the current achievement has been completed
+            if (current == currentComplete) {
+                //the checkbox will be checked
+                box.checked = true;
+            }
+        }
+        
+        let text = document.createTextNode(dcAchievements[i]);
+        //allows a break after each achievement
+        let br = document.createElement('br');
+        label.appendChild(box);
+        label.appendChild(text);
+        // IF one of the hard achievements is being displayed, add an asterisk
+        if (dcHardAchievements.includes(dcAchievements[i])) {
+            let asterisk = document.createTextNode('*');
+            label.appendChild(asterisk);
+            containsDCHardAchievements = true;
+        }
+        label.appendChild(br);
+        availableAchievementsDC.appendChild(label);
+    }
     // IF one of the hard achievements is being displayed, add the explanation
-    if(containsHardAchievements) {
+    if(containsHardAchievements || containsDCHardAchievements) {
         const label = document.createElement('label');
         let br = document.createElement('br');
         label.appendChild(br);
         let text = document.createTextNode('* Must be completed in Hard Mode');
         label.appendChild(text);
-        availableAchievementsMulti.appendChild(label);
-    }
+        availableAchievementsDC.appendChild(label);
+    }//FIXME add DC specific
 }
 
 // showRemainingAchievements() function that shows all non-completed achievments
@@ -4753,15 +5393,328 @@ function showRemainingAchievements() {
         label.appendChild(br);
         availableAchievementsMulti.appendChild(label);
     }
+
+    //Array with all achievements from DC
+    let dcAchievements = [
+        // Basic Achievements
+        "Win a game in Commander Solo Mode.",
+        "Win a game with 2 Players.",
+        "Win a game with 3 Players.",
+        "Win a game with 4 Players.",
+        "Complete all Mission cards.",
+        "Complete all Mission cards with Moderate Challenge.",
+        "Complete all Mission cards with Hard Challenge.",
+        "Win without any Hero being KO'd.",
+        "Win without any Hero being KO'd with Moderate Challenge.",
+        "Win without any Hero being KO'd with Hard Challenge.",
+        "Win without the Villain ever causing an Overflow.",
+        "Win before the 6th Master Plan card is played.",
+        "Win without using any Special Effect cards.",
+        "Win without any Hero taking damage.",
+        "Win without using any Action tokens.",
+        "Win with all Equipment in play facedown by the end.",
+
+        // Super-Villain Feats
+        "Defeat the Super-Villain with 2 Heroes.",
+        "Defeat the Super-Villain with 3 Heroes.",
+        "Defeat the Super-Villain with 4 Heroes.",
+        "Defeat the Super-Villain without using any Super Hero card.",
+        "Defeat the Super-Villain without using any Action tokens.",
+        "Play all Super Hero cards on a single Villain turn (with 2 Heroes).",
+        "Play all Super Hero cards on a single Villain turn (with 3 Heroes).",
+        "Play all Super Hero cards on a single Villain turn (with 4 Heroes).",
+        "Win as the Super-Villain without using any Super-Villain card.",
+
+        // Villain Fights (Hard Challenge)
+        'Defeat The Joker before the "Final Laugh" card is revealed.',
+        "Defeat Darkseid with 3 (or more) Life Equation cards still unclaimed.",
+        "Defeat Lex Luthor with no cards left in the Master Plan deck.",
+        "Defeat The Cheetah with no Hero ever being KO'd during the game.",
+        "Defeat Hush with 3 or more cards remaining in his Master Plan deck.",
+        "Defeat The Joker & Harley Quinn without them ever activating Kidnapping.",
+        "Defeat Superman (Controlled) without Poison Ivy ever reaching the Heroes' starting Location.",
+        "Defeat Doomsday.",
+        "Defeat Brainiac with 6 or less Thugs on the \"Rescue Civilians\" Mission.",
+        "Defeat Bane.",
+        "Defeat Red Hood with the Vigilante Track on 15 or lower.",
+        "Defeat Catwoman with the Heist Plan Track on 4 or lower.",
+        "Defeat Two-Face.",
+        "Defeat The Riddler.",
+        "Defeat The Riddler after finding his secret.",
+        "Defeat The Penguin.",
+        "Defeat Poison Ivy after defeating Controlled Superman by reducing him to zero Health.",
+        "Defeat Killer Croc by dealing the final blow with a Hero having a KO token.",
+        "Defeat Scarecrow.",
+        "Defeat Man-Bat with no Hero being removed from the game.",
+        "Defeat Mr. Freeze.",
+        "Defeat Deathstroke with no more than a single Hero being KO'd once.",
+        "Defeat Trigon in his Hard Mode.",
+        "Defeat Star Sapphire.",
+        "Defeat Sinestro with 2 or more Will/Fear tokens with the Will side up.",
+        "Defeat Larfleeze with the Greed Pool having 12 or less Action tokens.",
+        "Defeat Indigo-1.",
+        "Defeat Atrocitus with the Revenge Tracker on 16 or lower.",
+        "Defeat Ares with the War Tracker on 16 or lower.",
+        "Lose against Bizarro.",
+        "Defeat Black Hand with no Hero being Zombified.",
+        "Defeat Black Adam.",
+        "Defeat Black Manta with Aquaman (or any alternate Hero) never being KO'd.",
+        "Defeat Black Mask.",
+        "Defeat Captain Boomerang with 3 or more Threats still in play.",
+        "Defeat Captain Cold.",
+        "Defeat Clayface with the Fame Tracker on 6 or lower.",
+        "Defeat Cyborg Superman.",
+        "Defeat Deadshot with no more than 2 KO tokens on his dashboard.",
+        "Defeat Despero with no more than 5 crisis tokens on his dashboard.",
+        "Defeat General Zod with 3 or fewer Sunstone tokens in play.",
+        "Defeat Gorilla Grodd with 4 or fewer Hero cards facedown in the Storyline.",
+        "Defeat Mr. Mxyzptlk playing in his Hard Mode.",
+        "Defeat Mongul without ever triggering an Overflow.",
+        "Defeat Ocean Master.",
+        "Defeat Parasite when there are no cards left in the Master Plan deck.",
+        "Defeat Ra's al Ghul.",
+        "Defeat Reverse Flash in 3 consecutive games, without losses.",
+        "Defeat Solomon Grundy.",
+        "Defeat Starro with no Heroes being removed from play.",
+        "Defeat Steppenwolf with no more than a single KO token among all Heroes.",
+        "Defeat Talia al Ghul without her completing a single Agenda.",
+        "Defeat The Batman Who Laughs.",
+        "Defeat Lobo without any Hero being removed from play.",
+        "Defeat Condiment King.",
+        "Defeat Parallax with an all-Lanterns team.",
+        "Defeat Suicide Squad (multi-Villain fight) in your pre-written order of 6 members.",
+        "Defeat Task Force X.",
+        "Defeat Harley Quinn as the Main Villain.",
+        "Defeat Harley Quinn as the Accomplice.",
+        "Defeat King Shark as the Main Villain.",
+        "Defeat King Shark as the Accomplice.",
+        "Defeat Bloodsport as the Main Villain.",
+        "Defeat Bloodsport as the Accomplice.",
+        "Defeat Polka Dot Man as the Main Villain.",
+        "Defeat Polka Dot Man as the Accomplice.",
+        "Defeat Peacemaker as the Main Villain.",
+        "Defeat Peacemaker as the Accomplice.",
+        "Defeat Rick Flag as the Main Villain.",
+        "Defeat Rick Flag as the Accomplice.",
+
+        // Hero Feats
+        "Defeat any Villain with Hard Challenge and no Equipment.",
+        "Upgrade Complete: Win any game with Cyborg playing all his cards with a Special Effect by the end.",
+        "Ruler of Two Worlds: Win any game with Aquaman defeating at least 1 Thug and rescuing at least 1 Civilian on the same turn, twice.",
+        "Symbol of Hope: Win any game with Superman where he is never KO'd and rescues at least 3 Civilians.",
+        "Warrior and Diplomat: Win any game with Wonder Woman placing the last token on 2 Threats.",
+        "Time to Save the Day: Win any game with The Flash performing 6 or more Actions in a single turn.",
+        "Prepared for Anything: Win any game with Batman ending with 2 or more unspent Action tokens.",
+        "I Am the Night: Win any game with Batman (Classic) activating his Equipment cards 4 or more times overall.",
+        "The Bat and the Bird: Win any game with Batman (Classic) and Robin (Tim Drake) in which Robin is never KO'd.",
+        "Calculated Risks: Win any game with Robin (Tim Drake) never delivering the final blow to any Henchmen or Villain.",
+        "Nine Lives, No Regrets: Win any game with Catwoman (Goggles) never being KO'd.",
+        "Green Kryptonite: Win any game with Superman (Controlled) dealing at least 1 damage to another Hero.",
+        "Crossbow Justice: Win any game with Huntress defeating 4 or more Thugs.",
+        "Last Daughter of Krypton: Win any game with Supergirl dealing the final blow to the Villain.",
+        "Man of Iron: Win any game with Steel avoiding being KO'd by using his Steel Power Armor effect.",
+        "Super-Dog to the Rescue: Win any game with Krypto placing the last token on the Rescue Civilians Mission.",
+        "Ladies' Night: Win any game with an all-female Hero team.",
+        "Legacy Lives On: Win any 4-Hero game with a team consisting of any Batman, Robin, Batgirl, and Nightwing.",
+        "No Capes, No Rules: Win any game with Red Hood and without anyone ever being KO'd.",
+        "Mercy is a Luxury Left in the Grave: Win any game with Red Hood without using Heroic Action tokens.",
+        "Dark Knight Enforcer: Win any game with Batman (Armor) dealing the last damage to a Henchman or Villain.",
+        "Assassin's Precision: Win any game with Robin (Damian Wayne) placing more Thugs on the Defeat Thugs Mission than any other Hero.",
+        "Silent Strike: Win any game with Batgirl (Cassandra Cain) activating Stealth after the Villain ends their movement in her Location.",
+        "Spoiling the Plans: Win any game with Spoiler clearing more Threats than any other Hero.",
+        "Batgirls Team-Up: Win any game with both Batgirl and Spoiler in the team when you activate Spoiler's \"Batgirls Team-Up\" Special Effect.",
+        "Leader in Training: Win any game with Robin (Dick Grayson) activating his \"Lead by Example\" Special Effect 3 or more times.",
+        "Form and Function: Win any game with Beast Boy swapping Animal Forms 3 or more times.",
+        "Alien Fury: Win any game with Starfire defeating 3 or more Thugs in a single turn.",
+        "Soul-Self Unleashed: Win any game with Raven never playing a Hero card with no Special Effects on it.",
+        "Will of the Corps: Win any game with Hal Jordan discarding 2 or more Crisis tokens by activating Incredible Will.",
+        "Beacon of Hope: Win any game with Saint Walker playing 2 or more Hero cards with Special Effects.",
+        "Threads of Compassion: Win any game with Indigo-1 stunning 2 or more Henchmen.",
+        "Love's Shield: Win any game with Carol Ferris playing both Love Attunement cards.",
+        "Spectrum Beacon: Win any game with Kyle Rayner playing 3 or more Spectrum Dominance cards.",
+        "Champion's Might: Win any game with Shazam! never playing a Hero card with 2 symbols at the bottom.",
+        "Small but Mighty: Win any game with The Atom playing 3 or more Hero cards with Special Effects.",
+        "Canary Cry: Win any game with Black Canary stunning 2 or more Henchmen or Villains.",
+        "Reincarnated Protector: Win any game with Hawkman cancelling at least 1 Overflow effect.",
+        "Mystic Mastery: Win any game with Doctor Fate playing 3 or more Spell cards.",
+        "Increasing Impact: Win any game with Atom Smasher playing both Mass Increase cards.",
+        "Bringer of the Storm: Win any game with Cyclone defeating 2 Thugs by playing Air Blasts.",
+        "Anti Hero's Stand: Win any game with Black Adam playing 3 or more Hero cards with Special Effects.",
+        "Mayhem Maestra: Win any game with Harley Quinn playing at least one Mayhem card and activating her Unexpected Reappearance effect.",
+        "Meat is Back on the Menu: Win any game with King Shark discarding 3 or more Thugs/Civilians and activating his Comeback Stronger effect.",
+        "Everything's a Weapon: Win any game with Bloodsport playing at least one Marksmanship card and activating his Last Shot effect.",
+        "My Mother Everywhere: Win any game with Polka Dot Man gaining 2 or more Wild Action tokens and activating his Next time I'll Be More Prepared effect.",
+        "For Peace: Win any game with Peacemaker activating his Peacemaking effect.",
+        "Field Leader: Win any game with Rick Flag playing Leadership and activating his Taking You Down With Me effect.",
+        "Double Trouble: Win any game with Zan and Jayna both playing all their Wonder Twins Powers, Activate! cards (4 cards in total).",
+        "Super Sidekick: Win any game with Gleek activating his Bucket Holder effect at least twice.",
+        "Shocking Justice: Win any game with Black Lightning playing both Electro-Blast cards.",
+        "Scarab Sync: Win any game with Blue Beetle gaining 3 or more Action Tokens.",
+        "Future Perfect: Win any game with Booster Gold activating Time Travel.",
+        "Possession Obsession: Win any game with Deadman never being KO'd.",
+        "Speak the Rhyme, It's Showtime: Win any game with Etrigan the Demon playing all 4 of his Hero cards with Special Effects.",
+        "Fusion Frenzy: Win any game with Firestorm never playing a Firestorm Hero card with no Special Effects on it.",
+        "Bullseye: Win any game with Green Arrow playing both Archery Skills and Bag of Trick Arrows cards.",
+        "Reincarnated Warrior: Win any game with Hawkgirl playing both Reincarnated Knowledge cards.",
+        "Scarred but Sharp: Win any game with Jonah Hex ending with exactly 1 Hero card in hand.",
+        "Soultaker's Toll: Win any game with Katana defeating 5 or more Thugs.",
+        "Shapeshifter Supreme: Win any game with Martian Manhunter never playing a Martian Manhunter card with no Special Effects on it.",
+        "Queen of Tides: Win any game with Mera end her turn at least once in every Location with a Water token.",
+        "Elastic Justice: Win any game with Plastic Man using the Elasticity effect in each of his turns.",
+        "Kryptonian Grit: Win any game with Power Girl playing both Kryptonian Physiology cards.",
+        "Winds of Justice: Win any game with Red Tornado playing 2 or more Vortex Generation cards.",
+        "Cosmic Champion: Win any game with Stargirl rescuing 5 or more Civilians.",
+        "Armored Guardian: Win any game with S.T.R.I.P.E. preventing damage 3 times.",
+        "Green Awakening: Win any game with Swamp Thing activating both Immortality cards.",
+        "Giving the Right Answers: Win any game with The Question gaining 5 or more Action tokens.",
+        "Spirit of the Wild: Win any game with Vixen playing 3 different Hero cards with Special Effects.",
+        "One More Round: Win any game with Wildcat activating A Few Lives Left effect 2 or more times.",
+        "Hell of a Gambit: Win any game with Constantine activating his Greater Exorcism effect.",
+        "Backwards Victory: Win any game with Zatanna only playing cards with a Special Effect.",
+        "Space Dolphins Guardian: Win any game with Lobo playing Space Dolphins.",
+        "Detachable Success: Win any game with Arm-Fall-Off-Boy using his Removable Limbs effect to deal the last damage to a Henchmen or Villain.",
+        "Ricochet Wreckage: Win any game with Captain Boomerang playing 3 or more cards with the word \"Boomerang\" on their title.",
+        "One Shot, One Kill: Win any game with Deadshot activating his Revenge Shot effect.",
+        "Absolute Zero: Win any game with Captain Cold stopping the movement of a Villain with Cryogen Wall.",
+        "Do Opposite Thing Good!: Win any game with Bizarro by fulfilling the Heroic Goal.",
+        "Green is Deadlier: Win any game with Poison Ivy playing 2 or more Deadly Touch cards.",
+
+        // Breakout Mode Feats
+        "Justice is a Coin Toss: Win while Escaping from Arkham with Two-Face.",
+        "Riddle me this: Who just walked free?: Win while Escaping from Arkham with The Riddler.",
+        "The Bird has Flown the Coop: Win while Escaping from Arkham with The Penguin.",
+        "Nature Always Finds a Way Out: Win while Escaping from Arkham with Poison Ivy.",
+        "Through the Sewers to Freedom: Win while Escaping from Arkham with Killer Croc.",
+        "Fear Wasn't the Cage - It Was the Key: Win while Escaping from Arkham with Scarecrow.",
+        "Cold Calculation... Perfect Escape: Win while Escaping from Arkham with Mr. Freeze.",
+        "From Cell to Sky in One Wingbeat: Win while Escaping from Arkham with Man-Bat.",
+        "You merely adopted the cell. I was born in it... then broke it: Win while Escaping from Arkham with Bane.",
+        "Slipped Right Through Your Fingers: Win while Escaping from Arkham with Clayface.",
+        "Puddin', I busted out with style and a smile!: Win while Escaping from Arkham with Harley Quinn.",
+        "Punchline? I'm out!: Win while Escaping from Arkham with The Joker.",
+        "Why so alone? HAHAHA!: Be the sole winner by Escaping from Arkham with Joker.",
+        "Outsmart the Bat: Win against Batman as the Antagonist.",
+        "Even Krypton Couldn't Hold Us: Win against Superman as the Antagonist.",
+        "Too Slow: Win against Flash as the Antagonist.",
+        "Not Even the Lasso Could Tie Us Down: Win against Wonder Woman as the Antagonist."
+    ];
+    //Array with all achievements that must be completed on Hard that don't specifically mention it in the text
+    let dcHardAchievements = [
+        // Villain Fights (Hard Challenge)
+        'Defeat The Joker before the "Final Laugh" card is revealed.',
+        "Defeat Darkseid with 3 (or more) Life Equation cards still unclaimed.",
+        "Defeat Lex Luthor with no cards left in the Master Plan deck.",
+        "Defeat The Cheetah with no Hero ever being KO'd during the game.",
+        "Defeat Hush with 3 or more cards remaining in his Master Plan deck.",
+        "Defeat The Joker & Harley Quinn without them ever activating Kidnapping.",
+        "Defeat Superman (Controlled) without Poison Ivy ever reaching the Heroes' starting Location.",
+        "Defeat Doomsday.",
+        "Defeat Brainiac with 6 or less Thugs on the \"Rescue Civilians\" Mission.",
+        "Defeat Bane.",
+        "Defeat Red Hood with the Vigilante Track on 15 or lower.",
+        "Defeat Catwoman with the Heist Plan Track on 4 or lower.",
+        "Defeat Two-Face.",
+        "Defeat The Riddler.",
+        "Defeat The Riddler after finding his secret.",
+        "Defeat The Penguin.",
+        "Defeat Poison Ivy after defeating Controlled Superman by reducing him to zero Health.",
+        "Defeat Killer Croc by dealing the final blow with a Hero having a KO token.",
+        "Defeat Scarecrow.",
+        "Defeat Man-Bat with no Hero being removed from the game.",
+        "Defeat Mr. Freeze.",
+        "Defeat Deathstroke with no more than a single Hero being KO'd once.",
+        "Defeat Trigon in his Hard Mode.",
+        "Defeat Star Sapphire.",
+        "Defeat Sinestro with 2 or more Will/Fear tokens with the Will side up.",
+        "Defeat Larfleeze with the Greed Pool having 12 or less Action tokens.",
+        "Defeat Indigo-1.",
+        "Defeat Atrocitus with the Revenge Tracker on 16 or lower.",
+        "Defeat Ares with the War Tracker on 16 or lower.",
+        "Lose against Bizarro.",
+        "Defeat Black Hand with no Hero being Zombified.",
+        "Defeat Black Adam.",
+        "Defeat Black Manta with Aquaman (or any alternate Hero) never being KO'd.",
+        "Defeat Black Mask.",
+        "Defeat Captain Boomerang with 3 or more Threats still in play.",
+        "Defeat Captain Cold.",
+        "Defeat Clayface with the Fame Tracker on 6 or lower.",
+        "Defeat Cyborg Superman.",
+        "Defeat Deadshot with no more than 2 KO tokens on his dashboard.",
+        "Defeat Despero with no more than 5 crisis tokens on his dashboard.",
+        "Defeat General Zod with 3 or fewer Sunstone tokens in play.",
+        "Defeat Gorilla Grodd with 4 or fewer Hero cards facedown in the Storyline.",
+        "Defeat Mr. Mxyzptlk playing in his Hard Mode.",
+        "Defeat Mongul without ever triggering an Overflow.",
+        "Defeat Ocean Master.",
+        "Defeat Parasite when there are no cards left in the Master Plan deck.",
+        "Defeat Ra's al Ghul.",
+        "Defeat Reverse Flash in 3 consecutive games, without losses.",
+        "Defeat Solomon Grundy.",
+        "Defeat Starro with no Heroes being removed from play.",
+        "Defeat Steppenwolf with no more than a single KO token among all Heroes.",
+        "Defeat Talia al Ghul without her completing a single Agenda.",
+        "Defeat The Batman Who Laughs.",
+        "Defeat Lobo without any Hero being removed from play.",
+        "Defeat Condiment King.",
+        "Defeat Parallax with an all-Lanterns team.",
+        "Defeat Suicide Squad (multi-Villain fight) in your pre-written order of 6 members.",
+        "Defeat Task Force X.",
+        "Defeat Harley Quinn as the Main Villain.",
+        "Defeat Harley Quinn as the Accomplice.",
+        "Defeat King Shark as the Main Villain.",
+        "Defeat King Shark as the Accomplice.",
+        "Defeat Bloodsport as the Main Villain.",
+        "Defeat Bloodsport as the Accomplice.",
+        "Defeat Polka Dot Man as the Main Villain.",
+        "Defeat Polka Dot Man as the Accomplice.",
+        "Defeat Peacemaker as the Main Villain.",
+        "Defeat Peacemaker as the Accomplice.",
+        "Defeat Rick Flag as the Main Villain.",
+        "Defeat Rick Flag as the Accomplice."        
+    ];
+    let containsDCHardAchievements = false;
+    
+    //variable for relevant list element
+    const availableAchievementsDC = document.getElementById('available-achievements-dc');
+    //WHILE the list has a non-null node
+    while (availableAchievementsDC.hasChildNodes && availableAchievementsDC.firstChild != null) {
+        //remove all nodes
+        availableAchievementsDC.removeChild(availableAchievementsDC.firstChild);
+    }
+    //remove saved achievements from Array
+    dcAchievements = removeCompletedAchievements(dcAchievements);
+    //FOR each achievement add a checkbox element with label
+    for (let i = 0; i < dcAchievements.length; i++) {
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.id = `dcachievement${i}`;
+        box.name = "achieves"
+        box.value = dcAchievements[i];
+        
+        let text = document.createTextNode(dcAchievements[i]);
+        //allows a break after each achievement
+        let br = document.createElement('br');
+        label.appendChild(box);
+        label.appendChild(text);
+        // IF one of the hard achievements is being displayed, add an asterisk
+        if (dcHardAchievements.includes(dcAchievements[i])) {
+            let asterisk = document.createTextNode('*');
+            label.appendChild(asterisk);
+            containsDCHardAchievements = true;
+        }
+        label.appendChild(br);
+        availableAchievementsDC.appendChild(label);
+    }
     // IF one of the hard achievements is being displayed, add the explanation
-    if(containsHardAchievements) {
+    if(containsHardAchievements || containsDCHardAchievements) {
         const label = document.createElement('label');
         let br = document.createElement('br');
         label.appendChild(br);
         let text = document.createTextNode('* Must be completed in Hard Mode');
         label.appendChild(text);
-        availableAchievementsMulti.appendChild(label);
-    }
+        availableAchievementsDC.appendChild(label);
+    }//FIXME add DC specific
 }
 
 // getTeamInformation() function that gets heroes used in Team v Team mode
