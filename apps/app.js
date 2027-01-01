@@ -4259,7 +4259,7 @@ function getAvailableTeams(heroes) {
         {teamName : 'S.H.I.E.L.D.', roster: ['Agent Venom','Black Widow','Captain America (Sam)','Captain Carter','Falcon','Maria Hill','Mirage','Mockingbird','Nick Fury','Nick Fury, Sr.','Quake','Songbird','Spider-Woman','U.S. Agent','War Machine','White Widow']},
         //checked via card
         {teamName : 'Savage Avengers', roster: ['Black Knight','Black Widow','Daredevil','Darkchild','Doctor Doom','Elektra','Ghost Rider','Ghost Rider (Blaze)','Juggernaut','Logan','Magik','Weapon X','Wolverine']},
-        //checked via card  CHECK SPIDER_MAN
+        //checked via card  FIXME CHECK SPIDER_MAN
         {teamName : 'Secret Avengers', roster: ['Black Panther','Captain America','Captain America (Classic)','Cloak','Dagger','Daredevil','Falcon','Goliath','Hercules','Hulkling','Human Torch','Invisible Woman','Kate Bishop','Luke Cage','Punisher','Spectrum','Spider-Man','Spider-Woman','Storm','Storm (Mohawk)','Vision','Wiccan']},
         //checked via card
         {teamName : 'Spider-Army', roster: ['Agent Venom','Black Cat','Cyborg Spider-Man','Ghost-Spider','Iron Spider','Miles Morales','Peni Parker','Scarlet Spider','Silk','Spider-Ham','Spider-Man','Spider-Man 2099','Spider-Man 2099 (Classic)','Spider-Man Noir','Spider-Punk','Spider-Woman','Superior Spider-Man','Symbiote Spider-Man','Venom']},
@@ -4280,7 +4280,8 @@ function getAvailableTeams(heroes) {
         //checked via card
         {teamName : 'X-Men', roster: ['Angel','Archangel','Banshee','Beast','Beast (First Class)','Bishop','Blink','Colossus','Cyclops','Cyclops (First Class)','Dazzler','Emma Frost','Firestar','Forge','Gambit','Gwenpool','Iceman','Iceman (First Class)','Jean Grey','Jubilee','Juggernaut','Logan','Longshot','Magneto','Magneto (AoA)','Marrow','Marvel Girl','Mystique','Nightcrawler','Pixie','Professor X','Psylocke','Rogue','Storm','Storm (Mohawk)','Sunfire','Weapon X','Wolverine']},
         //checked via card
-        {teamName : 'Young Avengers', roster: ['America Chavez','Hulkling','Iron Lad','Kate Bishop','Kid Loki','Patriot','Speed','Stature','Wiccan']}];
+        {teamName : 'Young Avengers', roster: ['America Chavez','Hulkling','Iron Lad','Kate Bishop','Kid Loki','Patriot','Speed','Stature','Wiccan']},
+        {teamName: 'Justice League', roster: ['Aquaman','Batman','Black Adam','Black Canary','Captain Cold','Cyborg','Doctor Fate','The Flash','Green Arrow','Hal Jordan','Hawkgirl','Hawkman','Jessica Cruz','John Stewart','Martian Manhunter','Plastic Man','Power Girl','Supergirl','Superman','Wonder Woman']}];
     //Array to hold all relevant teams
     const tempTeams = [];
     //FOR each selected hero
